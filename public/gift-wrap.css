@@ -1,0 +1,114 @@
+@font-face {
+  font-family: GiftMarker;
+  src: url('assets/fonts/holiday-2.ttf') format('truetype');
+  font-display: swap;
+}
+body[data-view=gifts] .site-header { display: none; }
+#gifts-view { background: #172337; display: flex; flex-direction: column; }
+#gifts-view[hidden] { display: none; }
+.gift-toolbar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .35rem 1rem; padding: .45rem 1rem; color: #fbefd5; font-size: .95rem; }
+#gift-reset { min-height: 32px; padding: .25rem .6rem; border: 1px solid #89929c; border-radius: 4px; background: transparent; color: #fbefd5; font: 500 .875rem/1.1 system-ui,sans-serif; cursor: pointer; }
+#gift-reset:enabled:hover { background: #354054; }
+#gift-reset:disabled { opacity: .47; cursor: default; }
+@media (max-width: 560px) {
+  .gift-toolbar { grid-template-columns: 1fr auto; padding: .45rem .65rem; }
+  #gift-back { justify-self: start; }
+  #gift-status { grid-column: 1 / -1; grid-row: 2; }
+  #gift-reset { grid-column: 2; grid-row: 1; }
+}
+.gift-scroll { overflow: auto; flex: 1; min-height: 0; container-type: size; }
+.gift-board { position: relative; width: max(720px, min(100%, 177.68cqh)); aspect-ratio: 1672 / 941; margin: auto; background: url('assets/gift-wrap-school.webp') center / 100% 100%; container-type: inline-size; }
+.gift-count, .gift-note { font-family: GiftMarker, cursive; color: #26212a; }
+.gift-count { position: absolute; left: 21.5%; top: 13.65%; width: 56%; height: 8.1%; display:flex; justify-content:center; align-items:center; gap:.6cqw; background:#f0eae6; clip-path: polygon(.2% 2%,99.9% 0,100% 98%,0 100%); font-size: 3.2cqw; line-height:1; }
+.gift-count span { transform: rotate(-2deg); }
+.gift-count span:nth-child(even) { transform: translateY(.13cqw) rotate(1deg); }
+.gift-window { position:absolute; padding:0; background:transparent; border:0; border-radius:0; }
+.gift-window:enabled { cursor: pointer; }
+.gift-window:disabled { opacity:1; }
+.gift-window:focus-visible,.gift-window:enabled:hover { outline: 3px dashed #382a42; outline-offset: 2px; }
+.gift-first { display:grid; place-items:center end; background:linear-gradient(90deg,#703460 44%,#af79a4 44% 55%,#703460 55%); }
+.gift-first span { margin:0 7% 0 0; padding:.1cqw .55cqw; transform:rotate(-5deg); color:#1d191a; font:600 2cqw GiftMarker,cursive; background:#f6ebd7; }
+.gift-note { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:.16cqw; padding:.2cqw .4cqw; text-align:center; background:#fae7bf; line-height:1.08; font-size:1.34cqw; overflow:hidden; }
+.gift-note small { font:600 .98cqw/1.05 GiftMarker,cursive; align-self:flex-start; }
+.gift-note span, .gift-note strong { max-width:100%; text-wrap:pretty; }
+.gift-note strong { font-weight:600; transform: rotate(-1deg); }
+/* The photographed November 30 date tag overlaps the upper left of the first slip. */
+.gift-note-first { isolation:isolate; background:transparent; padding:2.75cqw 1.47cqw .92cqw; }
+.gift-note-first::before {
+  content:''; position:absolute; z-index:-1; inset:15.8% 7.3% 8.5% 8.1%;
+  background:linear-gradient(111deg,#ecdcd2,#e5d5d1 60%,#ebdbd3);
+  clip-path:polygon(0 29%,51% 6%,51% 0,100% 0,100% 100%,0 100%);
+}
+.gift-note-first small { display:none; }
+@media(prefers-reduced-motion:no-preference) {
+  .gift-note.just-opened { animation:gift-reveal .24s ease-out; }
+  @keyframes gift-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+}
+.gift-count { left:21.7%; top:14.3%; width:6.1%; height:7.6%; font-size:4.1cqw; transform:rotate(-2deg); }
+.gift-count.single-line { left:21.5%; width:56.5%; font-size:3.25cqw; }
+.gift-count.original { opacity:0; }
+.gift-first { border:.85cqw solid #f5ce6d; background:linear-gradient(0deg,transparent 45%,#b789a7 45% 59%,transparent 59%),linear-gradient(90deg,#703460 42%,#a1759a 42% 54%,#703460 54%); }
+.gift-toolbar a { display:inline-flex; align-items:center; padding:.4rem .55rem; background:#f7e8cf; border-radius:4px; color:#472337; font:600 .95rem/1.1 system-ui,sans-serif; text-decoration:none; }
+.gift-toolbar a:hover { text-decoration:underline; }
+.standalone-gifts { margin:0; background:#172337; font-family:system-ui,sans-serif; }
+.standalone-gifts *, .falling-gift { box-sizing:border-box; }
+.standalone-gifts #gifts-view { height:100dvh; }
+.gift-board { overflow:hidden; }
+.paper-remnant::after { content:''; position:absolute; right:0; top:0; width:10%; height:15%; background:#935579; clip-path:polygon(0 0,100% 0,100% 100%,63% 63%,59% 73%,30% 31%); }
+.falling-gift { position:absolute; pointer-events:none; z-index:2; transform-origin:88% 7%; animation:paper-fall 1.45s ease-in forwards; }
+@keyframes paper-fall {
+  0% { transform:translate(0,0) rotate(0); }
+  12% { transform:translate(-2%,3%) rotate(-7deg) skewY(-2deg); }
+  38% { transform:translate(12%,calc(var(--drop) * .20)) rotate(17deg) rotateX(30deg); }
+  66% { transform:translate(-11%,calc(var(--drop) * .50)) rotate(-16deg) rotateX(-29deg); }
+  100% { transform:translate(15%,var(--drop)) rotate(22deg) rotateX(21deg); }
+}
+@media (prefers-reduced-motion:reduce) { .falling-gift { display:none; } }
+
+/* The new props use the same coordinate system as the room photograph and lamp. */
+.room-world { container-type:inline-size; }
+#gift-link { color:inherit; pointer-events:auto; text-decoration:none; }
+.present-card {
+  position:absolute; left:36.65%; top:66.9%; width:6.05%; height:10.5%; z-index:2;
+  text-decoration:none; -webkit-tap-highlight-color:transparent; transition:filter .7s ease;
+}
+.present-card::before {
+  content:''; position:absolute; z-index:1; top:1%; left:49%; width:1.45%; height:63%;
+  background:#b18a4b; transform:rotate(38deg); transform-origin:top;
+  box-shadow:.045cqw .055cqw .05cqw #361708a6;
+}
+.present-card span {
+  position:absolute; left:5%; top:32%; width:89%; height:37%; display:grid; place-items:center;
+  padding-left:5%; box-sizing:border-box; white-space:nowrap; transform:rotate(-9deg);
+  border-radius:12% 3% 6% 9%; box-shadow:.06cqw .15cqw .11cqw #200b08a1;
+  background:radial-gradient(circle at 8% 34%,#5a3a22 .12cqw,transparent .16cqw),linear-gradient(118deg,#f2d49e,#ceaa77);
+  color:#43251c; font:600 1.37cqw/1 GiftMarker,cursive; letter-spacing:-.035em;
+}
+.present-card span::after {
+  content:''; position:absolute; inset:0; border-radius:inherit; opacity:0; pointer-events:none;
+  background:linear-gradient(112deg,#ffb64c14,transparent 40%,#341c3440); transition:opacity .7s;
+}
+.room-world[data-lights=off] .present-card { filter:brightness(.69) sepia(.2) saturate(1.13); }
+.room-world[data-lights=off] .present-card span::after { opacity:1; }
+.present-card:focus-visible { outline-offset:0; }
+.butter-squishy {
+  position:absolute; left:61.75%; top:81.9%; width:6.35%; aspect-ratio:380/170; z-index:2;
+  padding:0; border:0; background:transparent; appearance:none; transform:rotate(4deg);
+  cursor:pointer; touch-action:manipulation; -webkit-user-select:none; user-select:none;
+}
+.butter-squishy::before {
+  content:''; position:absolute; left:5%; bottom:2%; width:101%; height:28%; transform:rotate(-5deg);
+  border-radius:50%; background:radial-gradient(ellipse,#281007e8 9%,#310f089c 47%,transparent 73%);
+  filter:blur(.12cqw); transition:opacity .7s;
+}
+.butter-shape { display:block; position:relative; transform-origin:52% 89%; transition:transform .33s cubic-bezier(.18,1.55,.36,1); }
+.butter-shape img { display:block; width:100%; height:auto; pointer-events:none; filter:brightness(.88) saturate(.85); transition:filter .7s ease; }
+.butter-shape::after {
+  content:''; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .7s ease;
+  mask:url('assets/butter-squishy.webp') center/100% 100% no-repeat;
+  background:linear-gradient(106deg,#ffb24b45,transparent 38%,#150e2480);
+}
+.room-world[data-lights=off] .butter-shape img { filter:brightness(.62) sepia(.15) saturate(1.02); }
+.room-world[data-lights=off] .butter-shape::after { opacity:1; }
+.room-world[data-lights=off] .butter-squishy::before { opacity:.84; }
+.butter-squishy:active .butter-shape { transform:scale(1.11,.65) skewX(-3deg); transition-duration:.09s; }

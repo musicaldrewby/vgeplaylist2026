@@ -58,6 +58,19 @@
   }
   for (const button of roomLightButtons) button.onclick = () => setRoomLights(!requestedRoomLights);
   try { setRoomLights(localStorage.getItem('grizzly-room-lights') !== 'off', false); } catch (_) {}
+  const butter = document.querySelector('.butter-squishy');
+  const butterShape = butter.querySelector('.butter-shape');
+  let butterRelease;
+  butter.addEventListener('pointerdown', () => butterRelease?.cancel());
+  butter.addEventListener('click', () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    butterRelease?.cancel();
+    butterRelease = butterShape.animate([
+      {transform:'scale(1.11,.65) skewX(-3deg)'},
+      {transform:'scale(.98,1.035)', offset:.66},
+      {transform:'scale(1,1)'}
+    ], {duration:390, easing:'ease-out'});
+  });
   function icon(name) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('class', 'icon');
@@ -352,10 +365,13 @@
     $('mute').title = music.muted ? 'Unmute music' : 'Mute music';
   }
   function setView(view) {
-    if (!['home', 'library', 'fireplace'].includes(view)) return;
+    if (!['home', 'library', 'fireplace', 'gifts'].includes(view)) return;
+    if (state.view === 'gifts' && view !== 'gifts' && location.pathname.endsWith('/gift-wrap.html')) {
+      history.replaceState(null, '', 'room.html');
+    }
     state.view = view;
     document.body.dataset.view = view;
-    for (const name of ['home', 'library', 'fireplace']) {
+    for (const name of ['home', 'library', 'fireplace', 'gifts']) {
       $(name + '-view').hidden = view !== name;
       $(name + '-view').classList.toggle('active', view === name);
     }
@@ -422,6 +438,21 @@
     $('fullscreen-button').title = active ? 'Exit full screen' : 'Enter full screen';
     resizeRoom();
   });
+  for (const link of document.querySelectorAll('[data-open-gifts]')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      history.pushState({giftWrap: true}, '', link.href);
+      setView('gifts');
+    });
+  }
+  $('gift-back').onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (history.state?.giftWrap) history.back();
+    else setView('home');
+  };
+  window.addEventListener('popstate', () => setView(location.pathname.endsWith('/gift-wrap.html') ? 'gifts' : 'home'));
   $('info-button').onclick = () => openDialog('about-dialog');
   $('home-play').onclick = togglePlay;
   $('play-pause').onclick = togglePlay;
@@ -724,7 +755,7 @@
   renderTracks();
   updateSong();
   setShuffle(state.shuffle);
-  setView('home');
+  setView(location.hash === '#gift-wrap' ? 'gifts' : 'home');
   resizeRoom();
   requestAnimationFrame(animate);
 })();
