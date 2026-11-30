@@ -1,0 +1,191 @@
+window.GRIZZLY_TRACKS = [
+  {
+    "id": "yt-LRP8d7hhpoQ",
+    "title": "Hallelujah",
+    "artist": "Pentatonix",
+    "requestedBy": [
+      "Prescott"
+    ],
+    "src": "music/pentatonix-hallelujah--LRP8d7hhpoQ-trimmed.mp3",
+    "durationSeconds": 299.472,
+    "youtubeUrl": "https://www.youtube.com/watch?v=LRP8d7hhpoQ",
+    "art": "assets/yt-LRP8d7hhpoQ.webp",
+    "leadingSilenceTrimSeconds": 5.654312
+  },
+  {
+    "id": "yt-yXQViqx6GMY",
+    "title": "All I Want for Christmas Is You",
+    "artist": "Mariah Carey",
+    "requestedBy": [
+      "Prescott"
+    ],
+    "src": "music/mariah-carey-all-i-want-for-christmas-is-you--yXQViqx6GMY.mp3",
+    "durationSeconds": 235.008,
+    "youtubeUrl": "https://www.youtube.com/watch?v=yXQViqx6GMY",
+    "art": "assets/yt-yXQViqx6GMY.webp"
+  },
+  {
+    "id": "yt-HiTzokWweEE",
+    "title": "The Christmas Song",
+    "artist": "P!nk & Willow",
+    "requestedBy": [
+      "Prescott"
+    ],
+    "src": "music/p-nk-willow-the-christmas-song--HiTzokWweEE-intro-trimmed.mp3",
+    "durationSeconds": 158.851,
+    "youtubeUrl": "https://www.youtube.com/watch?v=HiTzokWweEE",
+    "art": "assets/yt-HiTzokWweEE.webp",
+    "introTrimSeconds": 2.29
+  },
+  {
+    "id": "yt-6wGcOo7TzcQ",
+    "title": "Have Yourself a Merry Little Christmas",
+    "artist": "Billie Eilish",
+    "requestedBy": [
+      "Prescott"
+    ],
+    "src": "music/billie-eilish-have-yourself-a-merry-little-christmas--6wGcOo7TzcQ-trimmed.mp3",
+    "durationSeconds": 171.672,
+    "youtubeUrl": "https://www.youtube.com/watch?v=6wGcOo7TzcQ",
+    "art": "assets/yt-6wGcOo7TzcQ.webp",
+    "leadingSilenceTrimSeconds": 2.630313
+  },
+  {
+    "id": "yt-PPcpd-YBlGw",
+    "title": "Santa, Can't You Hear Me?",
+    "artist": "Kelly Clarkson & Ariana Grande",
+    "requestedBy": [
+      "Prescott"
+    ],
+    "src": "music/kelly-clarkson-ariana-grande-santa-can-t-you-hear-me--PPcpd-YBlGw.mp3",
+    "durationSeconds": 220.416,
+    "youtubeUrl": "https://www.youtube.com/watch?v=PPcpd-YBlGw",
+    "art": "assets/yt-PPcpd-YBlGw.webp"
+  },
+  {
+    "id": "yt-TK7cjf3kcIE",
+    "title": "Christmas (Baby Please Come Home)",
+    "artist": "Keke Palmer & Tori Kelly",
+    "requestedBy": [
+      "Prescott"
+    ],
+    "src": "music/keke-palmer-tori-kelly-christmas-baby-please-come-home--TK7cjf3kcIE.mp3",
+    "durationSeconds": 146.521,
+    "youtubeUrl": "https://www.youtube.com/watch?v=TK7cjf3kcIE",
+    "art": "assets/yt-TK7cjf3kcIE.webp"
+  },
+  {
+    "id": "yt-EM2Fnp_qnE8",
+    "title": "Underneath the Tree",
+    "artist": "Kelly Clarkson",
+    "requestedBy": [
+      "Prescott"
+    ],
+    "src": "music/kelly-clarkson-underneath-the-tree--EM2Fnp_qnE8-trimmed.mp3",
+    "durationSeconds": 239.184,
+    "youtubeUrl": "https://www.youtube.com/watch?v=EM2Fnp_qnE8",
+    "art": "assets/yt-EM2Fnp_qnE8.webp",
+    "leadingSilenceTrimSeconds": 0.230313
+  },
+  {
+    "id": "yt-fiAYDAQvHYA",
+    "title": "Have Yourself a Merry Little Christmas",
+    "artist": "Hannah Waddingham & guests",
+    "requestedBy": [
+      "Prescott"
+    ],
+    "src": "music/hannah-waddingham-guests-have-yourself-a-merry-little-christmas--fiAYDAQvHYA-trimmed.mp3",
+    "durationSeconds": 166.374,
+    "youtubeUrl": "https://www.youtube.com/watch?v=fiAYDAQvHYA",
+    "art": "assets/yt-fiAYDAQvHYA.webp",
+    "leadingSilenceTrimSeconds": 0.903741
+  },
+  {
+    "id": "yt-N1lhXOHqAqU",
+    "title": "O Holy Night",
+    "artist": "Hannah Waddingham",
+    "requestedBy": [
+      "Prescott"
+    ],
+    "src": "music/hannah-waddingham-o-holy-night--N1lhXOHqAqU-trimmed.mp3",
+    "durationSeconds": 155.115,
+    "youtubeUrl": "https://www.youtube.com/watch?v=N1lhXOHqAqU",
+    "art": "assets/yt-N1lhXOHqAqU.webp",
+    "leadingSilenceTrimSeconds": 1.164966
+  },
+  {
+    "id": "yt-sc68kYdUH-k",
+    "title": "Christmas (Baby Please Come Home)",
+    "artist": "Hannah Waddingham",
+    "requestedBy": [
+      "Prescott"
+    ],
+    "src": "music/hannah-waddingham-christmas-baby-please-come-home--sc68kYdUH-k.mp3",
+    "durationSeconds": 174.733,
+    "youtubeUrl": "https://www.youtube.com/watch?v=sc68kYdUH-k",
+    "art": "assets/yt-sc68kYdUH-k.webp"
+  },
+  {
+    "id": "yt-wKj92352UAE",
+    "title": "Merry Christmas, Happy Holidays",
+    "artist": "*NSYNC",
+    "requestedBy": [
+      "Adrienne Cole"
+    ],
+    "src": "music/nsync-merry-christmas-happy-holidays--wKj92352UAE.mp3",
+    "durationSeconds": 277.656,
+    "youtubeUrl": "https://www.youtube.com/watch?v=wKj92352UAE",
+    "art": "assets/yt-wKj92352UAE.webp"
+  },
+  {
+    "id": "yt-HR1wvwm9mLE",
+    "title": "Noche de Paz",
+    "artist": "Andrea Bocelli",
+    "requestedBy": [
+      "Adrienne Cole"
+    ],
+    "src": "music/andrea-bocelli-noche-de-paz--HR1wvwm9mLE-trimmed.mp3",
+    "durationSeconds": 274.86,
+    "youtubeUrl": "https://www.youtube.com/watch?v=HR1wvwm9mLE",
+    "art": "assets/yt-HR1wvwm9mLE.webp",
+    "leadingSilenceTrimSeconds": 0.302925
+  },
+  {
+    "id": "yt-b9XNyeeJZ2k",
+    "title": "This Christmas",
+    "artist": "Chris Brown",
+    "requestedBy": [
+      "Ms. Gallardo"
+    ],
+    "src": "music/chris-brown-this-christmas--b9XNyeeJZ2k-trimmed.mp3",
+    "durationSeconds": 206.736,
+    "youtubeUrl": "https://www.youtube.com/watch?v=b9XNyeeJZ2k",
+    "art": "assets/yt-b9XNyeeJZ2k.webp",
+    "leadingSilenceTrimSeconds": 9.470313
+  },
+  {
+    "id": "yt-gset79KMmt0",
+    "title": "Snowman",
+    "artist": "Sia",
+    "requestedBy": [
+      "Pierce"
+    ],
+    "src": "music/sia-snowman--gset79KMmt0.mp3",
+    "durationSeconds": 171.144,
+    "youtubeUrl": "https://www.youtube.com/watch?v=gset79KMmt0",
+    "art": "assets/yt-gset79KMmt0.webp",
+    "leadingSilenceTrimSeconds": 1.16
+  },
+  {
+    "id": "yt-prawDIf4JzE",
+    "title": "Hark! The Herald Angels Sing",
+    "artist": "Mannheim Steamroller",
+    "requestedBy": [
+      "Tracy Novak"
+    ],
+    "src": "music/mannheim-steamroller-hark-the-herald-angels-sing--prawDIf4JzE.mp3",
+    "durationSeconds": 212.68898,
+    "youtubeUrl": "https://www.youtube.com/watch?v=prawDIf4JzE",
+    "art": "assets/yt-prawDIf4JzE.png"
+  }
+];
