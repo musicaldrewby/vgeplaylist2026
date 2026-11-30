@@ -99,18 +99,14 @@
   }
   function render() {
     displayedDate = today();
-    const left = items.filter(item => item.date >= displayedDate).length;
-    const caption = left ? left + (left === 1 ? ' day' : ' days') + ' of school until winter break' : 'Winter break is here!';
-    count.textContent = left > 1 ? left : caption;
-    count.setAttribute('aria-label', caption);
-    board.setAttribute('aria-label', 'Grizzly Gift Wrap. ' + caption);
-    count.className = 'gift-count' + (left === 15 ? ' original' : left <= 1 ? ' single-line' : '');
+    let remaining = items.length;
     for (const [i, { el, date, label }] of items.entries()) {
       const shown = date <= displayedDate && isOpen(date);
       el.disabled = shown || displayedDate < date;
       el.className = 'gift-window';
       el.replaceChildren();
       if (shown) {
+        remaining--;
         el.classList.add('gift-note');
         if (i === 0) el.classList.add('gift-note-first');
         if ([3, 8, 11].includes(i)) el.classList.add('paper-remnant');
@@ -130,9 +126,15 @@
         (el.disabled ? 'Opens ' : 'Unwrap ') + label);
       el.title = el.getAttribute('aria-label');
     }
+    const caption = remaining + (remaining === 1 ? ' day' : ' days') + ' of school until winter break';
+    count.textContent = remaining;
+    count.setAttribute('aria-label', caption);
+    count.classList.toggle('original', remaining === items.length);
+    count.classList.toggle('single-day', remaining === 1);
+    board.setAttribute('aria-label', 'Grizzly Gift Wrap. ' + caption);
     const available = items.find(item => item.date <= displayedDate && !opened.has(item.date));
     const next = items.find(item => item.date > displayedDate);
-    reset.disabled = !items.some(item => item.date <= displayedDate && opened.has(item.date));
+    reset.disabled = remaining === items.length;
     status.textContent = available ? 'Pick a dated gift to unwrap.' : next ? 'Next gift opens ' + next.label + '.' : 'All fifteen gifts are open.';
   }
   reset.addEventListener('click', () => {

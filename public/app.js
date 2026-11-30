@@ -369,6 +369,7 @@
     if (state.view === 'gifts' && view !== 'gifts' && location.pathname.endsWith('/gift-wrap.html')) {
       history.replaceState(null, '', 'room.html');
     }
+    if (state.view !== view) lastSnowTime = undefined;
     state.view = view;
     document.body.dataset.view = view;
     for (const name of ['home', 'library', 'fireplace', 'gifts']) {
@@ -575,6 +576,8 @@
       aspect:.72+Math.random()*.44, phase:Math.random()*Math.PI*2,
       flutter:.36+Math.random()*.61, sprite:depth>.78?2:depth>.28?1:0 };
   });
+  const distantSnow = windowSnow.filter(flake => flake.depth < .42);
+  const foregroundSnow = windowSnow.filter(flake => flake.depth >= .42);
   // Soft, pre-rendered flakes keep the animation smooth without a blur per flake.
   const snowSprites = [0,1,2].map((layer) => {
     const sprite = document.createElement('canvas');
@@ -597,13 +600,13 @@
     [[936,141],[1074,134],[1074,211],[936,218]],
     [[820,234],[925,228],[925,327],[820,331]],
     [[936,227],[1074,218],[1074,325],[936,327]],
-    [[820,338],[925,336],[925,382],[847,382],[847,443],[820,439]],
-    [[936,335],[1074,333],[1074,382],[936,382]],
+    [[820,338],[925,336],[925,443],[820,439]],
+    [[936,335],[1074,333],[1074,443],[936,443]],
     [[1128,131],[1267,123],[1267,209],[1128,214]],
     [[1278,123],[1348,118],[1345,207],[1278,210]],
     [[1128,223],[1267,217],[1267,322],[1128,324]],
     [[1278,217],[1345,214],[1343,319],[1278,322]],
-    [[1128,333],[1267,332],[1267,443],[1210,443],[1210,382],[1128,382]],
+    [[1128,333],[1267,332],[1267,443],[1128,443]],
     [[1278,331],[1343,328],[1340,442],[1278,442]]
   ];
   const glassMask = new Path2D();
@@ -615,12 +618,163 @@
   // The wooden cabinet projects beyond the screen and into the lower-right pane.
   const behindTvMask = new Path2D();
   behindTvMask.rect(0, 0, 1672, 941);
-  behindTvMask.moveTo(844, 377);
-  behindTvMask.lineTo(1211, 377);
-  behindTvMask.lineTo(1238, 398);
-  behindTvMask.lineTo(1238, 770);
-  behindTvMask.lineTo(844, 770);
+  behindTvMask.moveTo(845, 386);
+  behindTvMask.lineTo(856, 384);
+  behindTvMask.lineTo(1003, 382);
+  behindTvMask.lineTo(1140, 379.5);
+  behindTvMask.lineTo(1208, 379.5);
+  behindTvMask.lineTo(1214, 382);
+  behindTvMask.lineTo(1233, 388);
+  behindTvMask.lineTo(1234, 770);
+  behindTvMask.lineTo(845, 770);
   behindTvMask.closePath();
+
+  const visitorCels = { grinch: new Image(), rudolph: new Image() };
+  if (!reducedMotion) {
+    for (const [name, sheet] of Object.entries(visitorCels)) sheet.src = 'assets/window-' + name + '.webp';
+  }
+  const visitOrder = ['grinch', 'grinch', 'rudolph'];
+  const previewName = new URLSearchParams(location.search).get('preview');
+  let previewPass = visitOrder.includes(previewName);
+  let nextVisit = previewPass ? visitOrder.indexOf(previewName) : 0;
+  const timeBetweenVisits = () => 100 + Math.random() * 40;
+  let untilVisit = previewPass ? 1 : timeBetweenVisits();
+  let windowVisit;
+
+  function beginWindowVisit(name) {
+    const direction = previewPass || Math.random() < .5 ? 1 : -1;
+    const visibleRight = 836 + 836 * $('room-viewport').clientWidth / $('room-world').clientWidth;
+    const leftPane = Math.max(963, Math.min(1003, visibleRight - 52));
+    const stop = !previewPass && visibleRight > 1267 && Math.random() < .5 ? 1190 : leftPane;
+    const start = direction === 1 ? 735 : 1430;
+    // Let the reindeer's tail clear the last pane in either direction.
+    const travel = name === 'rudolph' ? 845 : 695;
+    const speed = previewPass ? 76 : 66 + Math.random() * 16;
+    previewPass = false;
+    return { name, age: 0, start, direction, speed, travel, stopDistance: Math.abs(stop - start) };
+  }
+
+  function drawWindowVisitor(ctx, elapsed) {
+    untilVisit -= elapsed;
+    if (windowVisit) windowVisit.age += elapsed;
+    else {
+      if (untilVisit > 0) return;
+      const name = visitOrder[nextVisit];
+      if (!visitorCels[name].complete) return;
+      nextVisit = (nextVisit + 1) % visitOrder.length;
+      untilVisit = timeBetweenVisits();
+      if (!visitorCels[name].naturalWidth) return;
+      windowVisit = beginWindowVisit(name);
+    }
+    const { age, start, direction, speed, stopDistance, travel } = windowVisit;
+    const ramp = .72;
+    const arrival = stopDistance / speed + ramp / 2;
+    const turn = .46;
+    const stopTime = turn + 2.2 + turn;
+    const atPane = age - arrival;
+    const leaving = Math.max(0, atPane - stopTime);
+    let distance = stopDistance;
+    if (atPane < -ramp) distance = speed * age;
+    else if (atPane < 0) distance -= speed * atPane * atPane / (2 * ramp);
+    else if (leaving < ramp) distance += speed * leaving * leaving / (2 * ramp);
+    else distance += speed * (leaving - ramp / 2);
+    if (distance >= travel) {
+      windowVisit = undefined;
+      return;
+    }
+
+    // Distance drives the footfalls so he settles naturally as he slows down.
+    const stride = distance / 77;
+    const walking = Math.min(1, Math.max(0, -atPane, leaving) / ramp);
+    const look = Math.max(0, Math.min(1, atPane / turn, (stopTime - atPane) / turn));
+    const x = start + direction * distance;
+    ctx.save();
+    ctx.globalAlpha = 1;
+    if ($('room-world').dataset.lights === 'off') ctx.filter = 'brightness(89%)';
+    ctx.translate(x, 0);
+    ctx.scale(direction, 1);
+    if (windowVisit.name === 'rudolph') drawRudolph(ctx, x, stride, walking, look, atPane);
+    else drawGrinch(ctx, stride, walking, look, atPane, stopTime, leaving);
+    ctx.restore();
+  }
+
+  function drawGrinch(ctx, stride, walking, look, atPane, stopTime, leaving) {
+    const phase = stride * Math.PI * 2;
+    let cel = Math.floor((stride % 1) * 12);
+    if (atPane >= 0 && atPane <= stopTime) cel = 15 - Math.round(look * 3);
+    else if (leaving > 0 && leaving < 1.65) {
+      // He touches his cap on the first two steps away from the window.
+      cel = 15 + Math.round(8 * Math.sin(Math.PI * leaving / 1.65));
+    }
+
+    const bob = walking * (Math.cos(phase * 2) - 1) * 1.65;
+    ctx.translate(0, 455 + bob);
+    ctx.rotate(walking * (.014 + .018 * Math.sin(phase)) - look * .014);
+    ctx.scale(1 + look * .035, 1 + look * .023);
+    ctx.drawImage(visitorCels.grinch, (cel % 6) * 240, Math.floor(cel / 6) * 254, 240, 254,
+      -118 * .48, -354 * .48, 334 * .48, 354 * .48);
+  }
+
+  // Nose positions follow the four walking poses and the nine-frame turn to the glass.
+  const nosePositions = [[447,165],[447,159],[447,165],[447,160],[447,165],
+    [438,161],[430,157],[421,152],[411,149],[396,157],[381,166],[365,174],[351,183]];
+  function softSpot(rgb) {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 64;
+    const ctx = canvas.getContext('2d');
+    const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gradient.addColorStop(0, 'rgba(' + rgb + ',1)');
+    gradient.addColorStop(.35, 'rgba(' + rgb + ',.58)');
+    gradient.addColorStop(1, 'rgba(' + rgb + ',0)');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 64, 64);
+    return canvas;
+  }
+  const redGlow = softSpot('249,65,47');
+  const breathMist = softSpot('200,218,227');
+  function drawRudolph(ctx, x, stride, walking, look, atPane) {
+    const cel = look > 0 ? 4 + Math.round(look * 8) : Math.floor((stride % 1) * 4);
+    const sniff = look * Math.sin(Math.PI * Math.min(1, Math.max(0, (atPane - .45) / 1.6)));
+    const scale = .48 + look * .014;
+    const top = 276 - walking * (1 - Math.cos(stride * Math.PI * 4)) * 1.2 - look * 2 - sniff * 1.5;
+    const left = -356 * scale + sniff * 2;
+    ctx.drawImage(visitorCels.rudolph, cel % 5 * 256, Math.floor(cel / 5) * 256, 256, 256,
+      left, top, 512 * scale, 512 * scale);
+    const [u, v] = nosePositions[cel];
+    const noseX = left + u * scale, noseY = top + v * scale;
+    ctx.globalAlpha = .64;
+    ctx.drawImage(redGlow, noseX - 12, noseY - 11, 24, 22);
+    ctx.globalAlpha = .88;
+    ctx.fillStyle = '#ff8a61';
+    ctx.beginPath();
+    ctx.ellipse(noseX - .7, noseY - .8, 1.5, 1.15, 0, 0, Math.PI * 2);
+    ctx.fill();
+    const { direction, age } = windowVisit;
+    const glassX = x + direction * noseX;
+    windowVisit.glintX = glassX + direction * (41 - 33 * look);
+    windowVisit.glintY = noseY + 1;
+    if (atPane > .72 && !windowVisit.breath) {
+      windowVisit.breath = { x: glassX + direction * 3, y: noseY - 1, start: age };
+    }
+  }
+
+  function drawWindowGlass(ctx, visit) {
+    if (visit?.name !== 'rudolph') return;
+    ctx.save();
+    ctx.globalAlpha = .33;
+    ctx.drawImage(redGlow, visit.glintX - 12, visit.glintY - 5.5, 24, 11);
+    if (visit.breath) {
+      const { x, y, start } = visit.breath;
+      const age = visit.age - start;
+      const opacity = Math.min(1, age / .85) * Math.max(0, 1 - Math.max(0, age - 1.15) / 3.1);
+      const width = 24 + 20 * Math.min(1, age);
+      ctx.globalAlpha = .42 * opacity;
+      ctx.drawImage(breathMist, x - width / 2, y - 11, width, 24);
+      ctx.globalAlpha = .17 * opacity;
+      ctx.drawImage(breathMist, x - 4, y - 8, 18, 15);
+    }
+    ctx.restore();
+  }
   const bulbs = [
     [642,155],[650,168],[625,179],[610,198],[647,212],[675,218],[698,229],[722,247],
     [689,278],[664,282],[632,281],[607,276],[584,285],[559,313],
@@ -648,12 +802,18 @@
     ctx.scale(w/1672,h/941);
     ctx.clip(glassMask);
     ctx.clip(behindTvMask, 'evenodd');
-    // Integrate velocity instead of putting every flake on the same looping path.
-    // Clamp elapsed time so returning from another view never jumps the snowfall.
-    const dt = lastSnowTime===undefined?0:Math.min(.05,Math.max(0,seconds-lastSnowTime));
+    const elapsed = lastSnowTime === undefined ? 0 : Math.max(0, seconds - lastSnowTime);
     lastSnowTime = seconds;
+    const dt = Math.min(.05, elapsed);
     const wind = 5+Math.sin(seconds*.17)*7+Math.sin(seconds*.41+1.7)*3+Math.sin(seconds*.093+3.4)*5;
-    for (const flake of windowSnow) {
+    drawFlakes(ctx, distantSnow, seconds, dt, wind);
+    drawWindowVisitor(ctx, elapsed);
+    drawFlakes(ctx, foregroundSnow, seconds, dt, wind);
+    drawWindowGlass(ctx, windowVisit);
+    ctx.restore();
+  }
+  function drawFlakes(ctx, flakes, seconds, dt, wind) {
+    for (const flake of flakes) {
       const eddy = Math.sin(flake.y*.014+seconds*.38)*3
         + Math.sin(flake.x*.009-seconds*.23)*2;
       const flutter = Math.sin(seconds*flake.flutter+flake.phase)*(1+flake.depth*4);
@@ -670,7 +830,6 @@
       ctx.globalAlpha = flake.opacity;
       ctx.drawImage(snowSprites[flake.sprite],flake.x-width,flake.y-height,width*2,height*2);
     }
-    ctx.restore();
   }
   const steamPuff = document.createElement('canvas');
   steamPuff.width = 64; steamPuff.height = 64;
@@ -732,6 +891,7 @@
     }
   }
   document.addEventListener('visibilitychange', () => {
+    lastSnowTime = undefined;
     if(document.hidden){$('room-fire').pause();$('full-fire').pause();save();}
     else if(state.view==='home'&&!reducedMotion) $('room-fire').play().catch(()=>{});
     else if(state.view==='fireplace') $('full-fire').play().catch(()=>{});

@@ -19,9 +19,18 @@ body[data-view=gifts] .site-header { display: none; }
 .gift-scroll { overflow: auto; flex: 1; min-height: 0; container-type: size; }
 .gift-board { position: relative; width: max(720px, min(100%, 177.68cqh)); aspect-ratio: 1672 / 941; margin: auto; background: url('assets/gift-wrap-school.webp') center / 100% 100%; container-type: inline-size; }
 .gift-count, .gift-note { font-family: GiftMarker, cursive; color: #26212a; }
-.gift-count { position: absolute; left: 21.5%; top: 13.65%; width: 56%; height: 8.1%; display:flex; justify-content:center; align-items:center; gap:.6cqw; background:#f0eae6; clip-path: polygon(.2% 2%,99.9% 0,100% 98%,0 100%); font-size: 3.2cqw; line-height:1; }
-.gift-count span { transform: rotate(-2deg); }
-.gift-count span:nth-child(even) { transform: translateY(.13cqw) rotate(1deg); }
+/* Replace the printed number with marker on a swatch from the same paper sign. */
+.gift-count { position:absolute; left:21.88%; top:14.55%; width:5.55%; height:7.27%; isolation:isolate; display:grid; place-items:center; font-size:4.28cqw; line-height:1; pointer-events:none; }
+.gift-count::before, .gift-count.single-day::after {
+  content:''; position:absolute; z-index:-1;
+  background:url('assets/gift-count-paper.webp') repeat-x center / auto 100%;
+  mask-image:linear-gradient(to right,transparent,#000 5% 95%,transparent),linear-gradient(to bottom,transparent,#000 6% 94%,transparent);
+  mask-composite:intersect;
+}
+.gift-count::before { inset:0; }
+/* The photographed word "days" only needs its final "s" covered for day one. */
+.gift-count.single-day::after { left:11.65cqw; top:1.16cqw; width:1.45cqw; height:2.13cqw; }
+.gift-count.original { opacity:0; }
 .gift-window { position:absolute; padding:0; background:transparent; border:0; border-radius:0; }
 .gift-window:enabled { cursor: pointer; }
 .gift-window:disabled { opacity:1; }
@@ -44,9 +53,6 @@ body[data-view=gifts] .site-header { display: none; }
   .gift-note.just-opened { animation:gift-reveal .24s ease-out; }
   @keyframes gift-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 }
-.gift-count { left:21.7%; top:14.3%; width:6.1%; height:7.6%; font-size:4.1cqw; transform:rotate(-2deg); }
-.gift-count.single-line { left:21.5%; width:56.5%; font-size:3.25cqw; }
-.gift-count.original { opacity:0; }
 .gift-first { border:.85cqw solid #f5ce6d; background:linear-gradient(0deg,transparent 45%,#b789a7 45% 59%,transparent 59%),linear-gradient(90deg,#703460 42%,#a1759a 42% 54%,#703460 54%); }
 .gift-toolbar a { display:inline-flex; align-items:center; padding:.4rem .55rem; background:#f7e8cf; border-radius:4px; color:#472337; font:600 .95rem/1.1 system-ui,sans-serif; text-decoration:none; }
 .gift-toolbar a:hover { text-decoration:underline; }
