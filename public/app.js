@@ -122,14 +122,16 @@
       if (state.repeat && i >= 0) base = base.concat(state.scope.slice(0, i + 1));
     }
     return state.queue.map((id, index) => ({ id, queued: true, index })).concat(
-      base.filter((id) => !state.queue.includes(id)).map((id) => ({ id, queued: false }))
+      base.filter((id) => !state.shuffle || !state.queue.includes(id)).map((id) => ({ id, queued: false }))
     );
   }
   function renderQueue() {
     const list = $('up-next');
     list.replaceChildren();
     $('clear-queue').hidden = state.queue.length === 0;
-    const planned = upcoming().slice(0, 3);
+    $('play-queue').hidden = state.queue.length === 0;
+    list.closest('.now-panel').classList.toggle('has-queue', state.queue.length > 0);
+    const planned = upcoming().slice(0, Math.max(3, state.queue.length));
     if (!planned.length) {
       const li = element('li', '', state.repeat ? 'The collection will play again.' : 'End of the collection');
       li.style.cssText = 'font-size:13px;color:var(--muted);line-height:1.5';
@@ -138,7 +140,7 @@
     for (const entry of planned) {
       const track = byId.get(entry.id);
       const li = element('li');
-      li.append(element('span', 'queue-marker', entry.queued ? '+' : '♪'));
+      li.append(element('span', 'queue-marker', entry.queued ? String(entry.index + 1) : '♪'));
       const button = element('button', 'queued-song');
       button.setAttribute('aria-label', 'Play ' + track.title + ' by ' + track.artist);
       button.append(element('strong', '', track.title), element('small', '', track.artist));
@@ -149,7 +151,7 @@
       li.append(button);
       if (entry.queued) {
         const remove = element('button', 'icon-button');
-        remove.setAttribute('aria-label', 'Remove ' + track.title + ' from queue');
+        remove.setAttribute('aria-label', 'Remove ' + track.title + ' from queue position ' + (entry.index + 1));
         remove.append(icon('close'));
         remove.onclick = () => { state.queue.splice(entry.index, 1); renderQueue(); save(); };
         li.append(remove);
@@ -158,7 +160,6 @@
     }
   }
   function queueTrack(id) {
-    if (state.queue.includes(id)) return toast('That song is already in Up next.');
     state.queue.push(id);
     renderQueue();
     save();
@@ -288,7 +289,7 @@
   function playTrack(id, opts = {}) {
     if (!byId.has(id)) return;
     if (opts.all) state.scope = tracks.map((t) => t.id);
-    if (!opts.fromHistory && state.current !== id) state.history.push(state.current);
+    if (!opts.fromHistory && (state.current !== id || opts.fromQueue)) state.history.push(state.current);
     if (state.history.length > 100) state.history.shift();
     state.current = id;
     if (opts.fromQueue) state.bag = state.bag.filter((value) => value !== id);
@@ -335,7 +336,6 @@
     const available = state.view === 'library' ? filteredTracks() : tracks;
     if (!available.length) return;
     state.scope = available.map((t) => t.id);
-    state.queue = [];
     state.history = [];
     state.shuffle = shuffle;
     const first = shuffle ? shuffled(state.scope)[0] : state.scope[0];
@@ -444,6 +444,7 @@
   $('song-search').oninput = renderTracks;
   $('teacher-filter').onchange = renderTracks;
   $('clear-search').onclick = () => { $('song-search').value = ''; $('teacher-filter').value = ''; renderTracks(); $('song-search').focus(); };
+  $('play-queue').onclick = () => { if (state.queue.length) nextSong(); };
   $('clear-queue').onclick = () => { state.queue = []; renderQueue(); save(); };
   const setFireList = (open) => { $('fire-playlist').hidden = !open; $('fire-playlist-button').setAttribute('aria-expanded', String(open)); wakeFire(); };
   $('fire-playlist-button').onclick = () => setFireList($('fire-playlist').hidden);
@@ -496,13 +497,13 @@
       description: 'The flagpole scene from A Christmas Story', loopMs: 8340 },
     { title: 'QVC', src: 'assets/tv/qvc-shopping.gif',
       description: 'Looping QVC television clip', loopMs: 5200 },
-    { title: 'Santa by the tree', src: 'assets/tv/santa-by-the-tree.gif',
-      description: 'A Santa hat beside a decorated Christmas tree', loopMs: 2520 },
+    { title: 'Christmas Vacation', src: 'assets/tv/santa-by-the-tree.gif',
+      description: 'A Santa hat beside a decorated tree in Christmas Vacation', loopMs: 2520 },
     { title: 'The Polar Express', src: 'assets/tv/polar-express.gif',
       description: 'The conductor punching a ticket on the Polar Express', loopMs: 4540 },
     { title: 'The Grinch', src: 'assets/tv/grinch.gif',
       description: 'The Grinch wearing a red Santa hat', loopMs: 4240 },
-    { title: 'The pink bunny suit', src: 'assets/tv/pink-bunny-suit.gif',
+    { title: 'A Christmas Story', src: 'assets/tv/pink-bunny-suit.gif',
       description: 'Ralphie wearing the pink bunny suit in A Christmas Story', loopMs: 5400 },
   ];
   const tvImages = [$('room-tv-image'), $('big-tv-image')];
