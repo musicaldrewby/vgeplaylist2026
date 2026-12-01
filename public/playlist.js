@@ -168,7 +168,8 @@ window.GRIZZLY_TRACKS = [
     "title": "Snowman",
     "artist": "Sia",
     "requestedBy": [
-      "Pierce"
+      "Pierce",
+      "Reyna Trujillo"
     ],
     "src": "music/sia-snowman--gset79KMmt0.mp3",
     "durationSeconds": 171.144,
@@ -187,5 +188,18 @@ window.GRIZZLY_TRACKS = [
     "durationSeconds": 212.68898,
     "youtubeUrl": "https://www.youtube.com/watch?v=prawDIf4JzE",
     "art": "assets/yt-prawDIf4JzE.png"
+  },
+  {
+    "id": "yt-d_i2fFopPlw",
+    "title": "The Christmas Song",
+    "artist": "Nat King Cole",
+    "requestedBy": [
+      "Guerra"
+    ],
+    "src": "music/nat-king-cole-the-christmas-song--d_i2fFopPlw-trimmed.mp3",
+    "durationSeconds": 189.100408,
+    "youtubeUrl": "https://www.youtube.com/watch?v=d_i2fFopPlw",
+    "art": "assets/yt-d_i2fFopPlw.webp",
+    "leadingSilenceTrimSeconds": 1.253878
   }
 ];
