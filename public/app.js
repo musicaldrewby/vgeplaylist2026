@@ -28,7 +28,6 @@
   let statusError = '';
   const rowMap = new Map();
   const fireRowMap = new Map();
-  let popularCounts = {};
   let popularIds = new Set();
   let playCounts;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -252,20 +251,18 @@
       row.classList.toggle('is-popular', hot);
       const titleButton = row.querySelector('.track-title-button') || row;
       const track = byId.get(id);
-      titleButton.setAttribute('aria-label', 'Play ' + track.title + ' by ' + track.artist + (hot ? ', top ten most-played track, ' + popularCounts[id] + (popularCounts[id] === 1 ? ' play' : ' plays') : ''));
+      titleButton.setAttribute('aria-label', 'Play ' + track.title + ' by ' + track.artist + (hot ? ', top ten track' : ''));
       let badge = row.querySelector('.hot-track-badge');
       if (!hot) { badge?.remove(); return; }
       if (!badge) {
         badge = element('span', 'hot-track-badge');
         const flame = element('span', 'hot-flame', '🔥');
         flame.setAttribute('aria-hidden', 'true');
-        badge.append(flame, element('span', 'hot-play-count'));
+        badge.append(flame);
         parent.append(badge);
       }
-      const count = popularCounts[id];
-      badge.querySelector('.hot-play-count').textContent = count + (count === 1 ? ' play' : ' plays');
-      badge.setAttribute('aria-label', 'Top ten most-played track, ' + count + (count === 1 ? ' play' : ' plays'));
-      badge.title = 'Top 10 most-played tracks across our school';
+      badge.setAttribute('aria-label', 'Top ten track');
+      badge.title = 'Top 10 tracks across our school';
     };
     for (const [id, {row}] of rowMap) update(row, id, row.querySelector('.track-title-button'));
     for (const [id, row] of fireRowMap) update(row, id, row.querySelector('span'));
@@ -952,13 +949,12 @@
   renderFireTracks();
   renderTracks();
   playCounts = window.GrizzlyPlayCounts.connect(music, state.current, (counts, status) => {
-    popularCounts = counts;
     popularIds = new Set(window.GrizzlyPlayCounts.topTracks(counts, tracks.map(t => t.id)));
     updatePopularity();
     $('popularity-status').textContent = status.failed
-      ? 'Play counts are temporarily unavailable. Music still works.'
-      : popularIds.size ? 'Schoolwide totals · A play counts after 30 seconds of listening.'
-      : 'Flames will appear as songs earn plays. A play counts after 30 seconds.';
+      ? 'Top 10 highlights are temporarily unavailable. Music still works.'
+      : popularIds.size ? 'Favorites across our school.'
+      : 'Flames will appear as our school listens.';
   });
   updateSong();
   setShuffle(state.shuffle);
