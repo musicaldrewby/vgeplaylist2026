@@ -37,3 +37,21 @@ dialog{color:var(--cream);background:linear-gradient(130deg,#3b2518,#1e120d);bor
 body:not([data-view=home]) .room-lights-fallback{display:none}
 @media(max-width:560px){body.lamp-offscreen .brand{max-width:calc(100vw - 164px)}}
 @media(prefers-reduced-motion:reduce){.room-world[data-lights=off] .tree-lights{display:block}.room-world[data-lights=off] .tree-lights i{opacity:.8}}
+
+/* Schoolwide favorites: warm flickering edges, with clear titles and controls. */
+.popularity-note{padding:12px 18px;border-bottom:1px solid #c49b5333;background:#f5d8a64d;flex-shrink:0}
+.popularity-note p{margin:0;color:#592332;font:600 16px/1.4 var(--heading)}
+.popularity-note small{display:block;margin-top:3px;color:#684739;font-size:13px;line-height:1.4}
+.fire-popularity-note{font-size:14px;color:#ffe4bc;margin:0 0 10px;line-height:1.4}
+.track-row.is-popular,.fire-track.is-popular{position:relative;isolation:isolate;border-left:2px solid #f6a046}
+.track-row.is-popular::before,.fire-track.is-popular::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:linear-gradient(90deg,#f3841a25,transparent 60%),radial-gradient(ellipse at bottom left,#f9a04022,transparent 65%);animation:favorite-embers 3.4s ease-in-out infinite alternate}
+.hot-track-badge{display:inline-flex;align-items:center;gap:5px;color:#8b361c;font:600 12px/1.4 system-ui,sans-serif;white-space:nowrap;margin:3px 0 0 8px;vertical-align:baseline}
+.hot-flame{display:inline-block;font-size:18px;transform-origin:50% 90%;animation:favorite-flame 1.6s ease-in-out infinite alternate;filter:drop-shadow(0 0 3px #ff8b2855)}
+.track-row:nth-child(2n) .hot-flame{animation-delay:-.7s}
+.track-row:nth-child(3n)::before{animation-delay:-1.3s}
+@keyframes favorite-flame{0%{transform:rotate(-5deg) scale(.93,1)}50%{transform:rotate(2deg) scale(1.04,.95)}100%{transform:rotate(4deg) scale(.96,1.08)}}
+@keyframes favorite-embers{from{opacity:.45}to{opacity:1}}
+@media(max-width:560px){.popularity-note{padding:10px}.popularity-note p{font-size:15px}.popularity-note small{font-size:12px}.hot-track-badge{display:flex;margin:4px 0 0;gap:4px;font-size:12px}.hot-flame{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.hot-flame,.track-row.is-popular::before,.fire-track.is-popular::before{animation:none!important}}
+
+.fire-track .hot-track-badge{color:#ffd6a1}

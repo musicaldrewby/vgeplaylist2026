@@ -28,6 +28,9 @@
   let statusError = '';
   const rowMap = new Map();
   const fireRowMap = new Map();
+  let popularCounts = {};
+  let popularIds = new Set();
+  let playCounts;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let requestedRoomLights = true;
   let lightingChange = 0;
@@ -226,6 +229,7 @@
       list.append(row);
       rowMap.set(track.id, { row, play });
     }
+    updatePopularity();
     updatePlaying();
   }
   function renderFireTracks() {
@@ -241,6 +245,30 @@
       list.append(button);
       fireRowMap.set(track.id, button);
     }
+  }
+  function updatePopularity() {
+    const update = (row, id, parent) => {
+      const hot = popularIds.has(id);
+      row.classList.toggle('is-popular', hot);
+      const titleButton = row.querySelector('.track-title-button') || row;
+      const track = byId.get(id);
+      titleButton.setAttribute('aria-label', 'Play ' + track.title + ' by ' + track.artist + (hot ? ', top ten most-played track, ' + popularCounts[id] + (popularCounts[id] === 1 ? ' play' : ' plays') : ''));
+      let badge = row.querySelector('.hot-track-badge');
+      if (!hot) { badge?.remove(); return; }
+      if (!badge) {
+        badge = element('span', 'hot-track-badge');
+        const flame = element('span', 'hot-flame', '🔥');
+        flame.setAttribute('aria-hidden', 'true');
+        badge.append(flame, element('span', 'hot-play-count'));
+        parent.append(badge);
+      }
+      const count = popularCounts[id];
+      badge.querySelector('.hot-play-count').textContent = count + (count === 1 ? ' play' : ' plays');
+      badge.setAttribute('aria-label', 'Top ten most-played track, ' + count + (count === 1 ? ' play' : ' plays'));
+      badge.title = 'Top 10 most-played tracks across our school';
+    };
+    for (const [id, {row}] of rowMap) update(row, id, row.querySelector('.track-title-button'));
+    for (const [id, row] of fireRowMap) update(row, id, row.querySelector('span'));
   }
   function updatePlaying() {
     const playing = !music.paused && !music.ended;
@@ -305,6 +333,7 @@
     if (!opts.fromHistory && (state.current !== id || opts.fromQueue)) state.history.push(state.current);
     if (state.history.length > 100) state.history.shift();
     state.current = id;
+    playCounts?.begin(id);
     if (opts.fromQueue) state.bag = state.bag.filter((value) => value !== id);
     else state.orderAnchor = id;
     if (opts.manual && state.shuffle) resetBag();
@@ -371,6 +400,7 @@
     }
     if (state.view !== view) lastSnowTime = undefined;
     state.view = view;
+    if (view === 'library') playCounts?.refresh();
     document.body.dataset.view = view;
     for (const name of ['home', 'library', 'fireplace', 'gifts']) {
       $(name + '-view').hidden = view !== name;
@@ -921,6 +951,15 @@
   updateVolume();
   renderFireTracks();
   renderTracks();
+  playCounts = window.GrizzlyPlayCounts.connect(music, state.current, (counts, status) => {
+    popularCounts = counts;
+    popularIds = new Set(window.GrizzlyPlayCounts.topTracks(counts, tracks.map(t => t.id)));
+    updatePopularity();
+    $('popularity-status').textContent = status.failed
+      ? 'Play counts are temporarily unavailable. Music still works.'
+      : popularIds.size ? 'Schoolwide totals · A play counts after 30 seconds of listening.'
+      : 'Flames will appear as songs earn plays. A play counts after 30 seconds.';
+  });
   updateSong();
   setShuffle(state.shuffle);
   setView(location.hash === '#gift-wrap' ? 'gifts' : 'home');
