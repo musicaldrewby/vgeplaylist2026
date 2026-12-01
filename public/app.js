@@ -541,6 +541,10 @@
       description: 'The Ghost of Christmas Present carries Scrooge McDuck through the snow', loopMs: 2940 },
     { title: 'Blizzard Warning', src: 'assets/tv/blizzard-warning.gif',
       description: 'A snowy street behind a TV graphic that reads “Blizzard Warning”', loopMs: 4070 },
+    { title: 'The Goldbergs', src: 'assets/tv/goldbergs-hanukkah.gif',
+      description: 'The Goldbergs share Hanukkah dinner around a table with lit menorahs', loopMs: 3920 },
+    { title: 'The Nightmare Before Christmas', src: 'assets/tv/nightmare-before-christmas.gif',
+      description: 'Jack Skellington holds up strands of colorful Christmas lights', loopMs: 3000 },
   ];
   const tvImages = [$('room-tv-image'), $('big-tv-image')];
   let channelIndex = 0;
