@@ -201,5 +201,45 @@ window.GRIZZLY_TRACKS = [
     "youtubeUrl": "https://www.youtube.com/watch?v=d_i2fFopPlw",
     "art": "assets/yt-d_i2fFopPlw.webp",
     "leadingSilenceTrimSeconds": 1.253878
+  },
+  {
+    "id": "yt-OjPm0o04lGE",
+    "title": "I Want a Hippopotamus for Christmas",
+    "artist": "Gayla Peevey",
+    "requestedBy": [
+      "Vallejo",
+      "Linn"
+    ],
+    "src": "music/gayla-peevey-i-want-a-hippopotamus-for-christmas--OjPm0o04lGE-trimmed.mp3",
+    "durationSeconds": 156.192,
+    "youtubeUrl": "https://www.youtube.com/watch?v=OjPm0o04lGE",
+    "art": "assets/yt-OjPm0o04lGE.webp",
+    "leadingSilenceTrimSeconds": 0.888
+  },
+  {
+    "id": "yt-p1M6CjKzpi4",
+    "title": "Santa Claus Lane",
+    "artist": "Hilary Duff",
+    "requestedBy": [
+      "Linn"
+    ],
+    "src": "music/hilary-duff-santa-claus-lane--p1M6CjKzpi4-trimmed.mp3",
+    "durationSeconds": 162.456,
+    "youtubeUrl": "https://www.youtube.com/watch?v=p1M6CjKzpi4",
+    "art": "assets/yt-p1M6CjKzpi4.webp",
+    "leadingSilenceTrimSeconds": 0.168
+  },
+  {
+    "id": "yt-4EvZOXEoJ84",
+    "title": "Christmas (Baby Please Come Home)",
+    "artist": "Darlene Love",
+    "requestedBy": [
+      "Mendoza"
+    ],
+    "src": "music/darlene-love-christmas-baby-please-come-home--4EvZOXEoJ84-trimmed.mp3",
+    "durationSeconds": 164.016,
+    "youtubeUrl": "https://www.youtube.com/watch?v=4EvZOXEoJ84",
+    "art": "assets/yt-4EvZOXEoJ84.webp",
+    "leadingSilenceTrimSeconds": 0.432
   }
 ];
