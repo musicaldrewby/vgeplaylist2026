@@ -241,5 +241,107 @@ window.GRIZZLY_TRACKS = [
     "youtubeUrl": "https://www.youtube.com/watch?v=4EvZOXEoJ84",
     "art": "assets/yt-4EvZOXEoJ84.webp",
     "leadingSilenceTrimSeconds": 0.432
+  },
+  {
+    "id": "yt-F2TcCrf1Imo",
+    "title": "(It Must've Been Ol') Santa Claus",
+    "artist": "Harry Connick Jr.",
+    "requestedBy": [
+      "Divett"
+    ],
+    "src": "music/harry-connick-jr-it-mustve-been-ol-santa-claus--F2TcCrf1Imo-trimmed.mp3",
+    "durationSeconds": 277.812245,
+    "youtubeUrl": "https://www.youtube.com/watch?v=F2TcCrf1Imo",
+    "art": "assets/yt-F2TcCrf1Imo.webp",
+    "leadingSilenceTrimSeconds": 0.992653
+  },
+  {
+    "id": "yt-Ozk8xq0Lp1g",
+    "title": "Christmas Tree Farm",
+    "artist": "Taylor Swift",
+    "requestedBy": [
+      "Bird"
+    ],
+    "src": "music/taylor-swift-christmas-tree-farm--Ozk8xq0Lp1g-trimmed.mp3",
+    "durationSeconds": 226.896,
+    "youtubeUrl": "https://www.youtube.com/watch?v=Ozk8xq0Lp1g",
+    "art": "assets/yt-Ozk8xq0Lp1g.webp",
+    "leadingSilenceTrimSeconds": 0.384
+  },
+  {
+    "id": "yt-4PzetPqepXA",
+    "title": "Christmas Time Is Here (Vocal)",
+    "artist": "Vince Guaraldi Trio",
+    "requestedBy": [
+      "Bird"
+    ],
+    "src": "music/vince-guaraldi-trio-christmas-time-is-here-vocal--4PzetPqepXA-trimmed.mp3",
+    "durationSeconds": 165.648,
+    "youtubeUrl": "https://www.youtube.com/watch?v=4PzetPqepXA",
+    "art": "assets/yt-4PzetPqepXA.webp",
+    "leadingSilenceTrimSeconds": 0.144
+  },
+  {
+    "id": "yt-VVB18xbRMI4",
+    "title": "Christmas Is Coming",
+    "artist": "Vince Guaraldi Trio",
+    "requestedBy": [
+      "Bird"
+    ],
+    "src": "music/vince-guaraldi-trio-christmas-is-coming--VVB18xbRMI4.mp3",
+    "durationSeconds": 204.312,
+    "youtubeUrl": "https://www.youtube.com/watch?v=VVB18xbRMI4",
+    "art": "assets/yt-VVB18xbRMI4.webp"
+  },
+  {
+    "id": "yt-1ewNpv1M_jY",
+    "title": "Once Upon a December",
+    "artist": "Pentatonix",
+    "requestedBy": [
+      "Bird"
+    ],
+    "src": "music/pentatonix-once-upon-a-december--1ewNpv1M_jY.mp3",
+    "durationSeconds": 160.824,
+    "youtubeUrl": "https://www.youtube.com/watch?v=1ewNpv1M_jY",
+    "art": "assets/yt-1ewNpv1M_jY.webp"
+  },
+  {
+    "id": "yt-BNT1DUxxXuE",
+    "title": "Mrs. Santa Claus",
+    "artist": "Nat King Cole",
+    "requestedBy": [
+      "Kauffman"
+    ],
+    "src": "music/nat-king-cole-mrs-santa-claus--BNT1DUxxXuE-trimmed.mp3",
+    "durationSeconds": 129.048,
+    "youtubeUrl": "https://www.youtube.com/watch?v=BNT1DUxxXuE",
+    "art": "assets/yt-BNT1DUxxXuE.webp",
+    "leadingSilenceTrimSeconds": 0.336
+  },
+  {
+    "id": "yt-tRPbYld42s0",
+    "title": "The Happiest Christmas Tree",
+    "artist": "Nat King Cole",
+    "requestedBy": [
+      "Kauffman"
+    ],
+    "src": "music/nat-king-cole-the-happiest-christmas-tree--tRPbYld42s0-trimmed.mp3",
+    "durationSeconds": 113.789388,
+    "youtubeUrl": "https://www.youtube.com/watch?v=tRPbYld42s0",
+    "art": "assets/yt-tRPbYld42s0.webp",
+    "leadingSilenceTrimSeconds": 0.417959
+  },
+  {
+    "id": "yt-nEXdv-dxXEI",
+    "title": "Two-Step 'Round the Christmas Tree",
+    "artist": "Suzy Bogguss",
+    "requestedBy": [
+      "Lang"
+    ],
+    "src": "music/suzy-bogguss-two-step-round-the-christmas-tree--nEXdv-dxXEI-trimmed.mp3",
+    "durationSeconds": 161.750204,
+    "youtubeUrl": "https://www.youtube.com/watch?v=nEXdv-dxXEI",
+    "art": "assets/yt-nEXdv-dxXEI.webp",
+    "leadingSilenceTrimSeconds": 0.287347
   }
 ];
