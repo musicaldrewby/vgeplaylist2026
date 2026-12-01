@@ -343,5 +343,69 @@ window.GRIZZLY_TRACKS = [
     "youtubeUrl": "https://www.youtube.com/watch?v=nEXdv-dxXEI",
     "art": "assets/yt-nEXdv-dxXEI.webp",
     "leadingSilenceTrimSeconds": 0.287347
+  },
+  {
+    "id": "yt-DlMP7FGYJmk",
+    "title": "Baby, It's Cold Outside",
+    "artist": "John Legend & Kelly Clarkson",
+    "requestedBy": [
+      "Ms. Gallardo"
+    ],
+    "src": "music/john-legend-kelly-clarkson-baby-its-cold-outside--DlMP7FGYJmk-trimmed.mp3",
+    "durationSeconds": 221.33551,
+    "youtubeUrl": "https://www.youtube.com/watch?v=DlMP7FGYJmk",
+    "art": "assets/yt-DlMP7FGYJmk.webp",
+    "leadingSilenceTrimSeconds": 0.993152
+  },
+  {
+    "id": "yt-nlR0MkrRklg",
+    "title": "Santa Tell Me",
+    "artist": "Ariana Grande",
+    "requestedBy": [
+      "Ms. Gallardo"
+    ],
+    "src": "music/ariana-grande-santa-tell-me--nlR0MkrRklg.mp3",
+    "durationSeconds": 339.984,
+    "youtubeUrl": "https://www.youtube.com/watch?v=nlR0MkrRklg",
+    "art": "assets/yt-nlR0MkrRklg.webp"
+  },
+  {
+    "id": "yt-GAs67cRfmQI",
+    "title": "You're a Mean One, Mr. Grinch",
+    "artist": "Tyler, The Creator",
+    "requestedBy": [
+      "Ms. Gallardo"
+    ],
+    "src": "music/tyler-the-creator-youre-a-mean-one-mr-grinch--GAs67cRfmQI-trimmed.mp3",
+    "durationSeconds": 109.035102,
+    "youtubeUrl": "https://www.youtube.com/watch?v=GAs67cRfmQI",
+    "art": "assets/yt-GAs67cRfmQI.webp",
+    "leadingSilenceTrimSeconds": 0.030952
+  },
+  {
+    "id": "yt-l3l83C-we-k",
+    "title": "Have Yourself a Merry Little Christmas",
+    "artist": "Michael Bublé",
+    "requestedBy": [
+      "Ms. Gallardo"
+    ],
+    "src": "music/michael-buble-have-yourself-a-merry-little-christmas--l3l83C-we-k-trimmed.mp3",
+    "durationSeconds": 232.056,
+    "youtubeUrl": "https://www.youtube.com/watch?v=l3l83C-we-k",
+    "art": "assets/yt-l3l83C-we-k.webp",
+    "leadingSilenceTrimSeconds": 0.167208
+  },
+  {
+    "id": "yt-wSgTCG4M_4I",
+    "title": "O Holy Night",
+    "artist": "Lindsey Stirling",
+    "requestedBy": [
+      "Ms. Gallardo"
+    ],
+    "src": "music/lindsey-stirling-o-holy-night--wSgTCG4M_4I-trimmed.mp3",
+    "durationSeconds": 256.626939,
+    "youtubeUrl": "https://www.youtube.com/watch?v=wSgTCG4M_4I",
+    "art": "assets/yt-wSgTCG4M_4I.webp",
+    "leadingSilenceTrimSeconds": 0.783855
   }
 ];
