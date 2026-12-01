@@ -537,6 +537,10 @@
       description: 'The Grinch wearing a red Santa hat', loopMs: 4240 },
     { title: 'A Christmas Story', src: 'assets/tv/pink-bunny-suit.gif',
       description: 'Ralphie wearing the pink bunny suit in A Christmas Story', loopMs: 5400 },
+    { title: 'Mickey’s Christmas Carol', src: 'assets/tv/mickeys-christmas-carol.gif',
+      description: 'The Ghost of Christmas Present carries Scrooge McDuck through the snow', loopMs: 2940 },
+    { title: 'Blizzard Warning', src: 'assets/tv/blizzard-warning.gif',
+      description: 'A snowy street behind a TV graphic that reads “Blizzard Warning”', loopMs: 4070 },
   ];
   const tvImages = [$('room-tv-image'), $('big-tv-image')];
   let channelIndex = 0;
@@ -631,41 +635,42 @@
 
   const visitorCels = { grinch: new Image(), rudolph: new Image() };
   if (!reducedMotion) {
-    for (const [name, sheet] of Object.entries(visitorCels)) sheet.src = 'assets/window-' + name + '.webp';
+    visitorCels.grinch.src = 'assets/window-grinch.webp?v=24e959ab8fbb';
+    visitorCels.rudolph.src = 'assets/window-rudolph.webp';
   }
-  const visitOrder = ['grinch', 'grinch', 'rudolph'];
-  const previewName = new URLSearchParams(location.search).get('preview');
-  let previewPass = visitOrder.includes(previewName);
-  let nextVisit = previewPass ? visitOrder.indexOf(previewName) : 0;
-  const timeBetweenVisits = () => 100 + Math.random() * 40;
-  let untilVisit = previewPass ? 1 : timeBetweenVisits();
+  const visitOrder = ['grinch', 'rudolph'];
+  const secondsPerVisit = 60;
+  const previewIndex = visitOrder.indexOf(new URLSearchParams(location.search).get('preview'));
+  const firstVisitAt = performance.now() / 1000 + (previewIndex >= 0 ? 1 : secondsPerVisit);
+  let lastVisitNumber = -1;
   let windowVisit;
 
-  function beginWindowVisit(name) {
-    const direction = previewPass || Math.random() < .5 ? 1 : -1;
+  function beginWindowVisit(name, preview) {
+    const direction = preview || Math.random() < .5 ? 1 : -1;
     const visibleRight = 836 + 836 * $('room-viewport').clientWidth / $('room-world').clientWidth;
     const leftPane = Math.max(963, Math.min(1003, visibleRight - 52));
-    const stop = !previewPass && visibleRight > 1267 && Math.random() < .5 ? 1190 : leftPane;
+    const stop = !preview && visibleRight > 1267 && Math.random() < .5 ? 1190 : leftPane;
     const start = direction === 1 ? 735 : 1430;
     // Let the reindeer's tail clear the last pane in either direction.
     const travel = name === 'rudolph' ? 845 : 695;
-    const speed = previewPass ? 76 : 66 + Math.random() * 16;
-    previewPass = false;
+    const speed = preview ? 76 : 66 + Math.random() * 16;
     return { name, age: 0, start, direction, speed, travel, stopDistance: Math.abs(stop - start) };
   }
 
-  function drawWindowVisitor(ctx, elapsed) {
-    untilVisit -= elapsed;
-    if (windowVisit) windowVisit.age += elapsed;
-    else {
-      if (untilVisit > 0) return;
-      const name = visitOrder[nextVisit];
+  function drawWindowVisitor(ctx, seconds) {
+    const sinceFirst = seconds - firstVisitAt;
+    if (sinceFirst < 0) return;
+    // Derive the visitor from the clock so a background tab rejoins the correct minute.
+    const visitNumber = Math.floor(sinceFirst / secondsPerVisit);
+    if (visitNumber !== lastVisitNumber) {
+      const name = visitOrder[(Math.max(0, previewIndex) + visitNumber) % visitOrder.length];
+      windowVisit = undefined;
       if (!visitorCels[name].complete) return;
-      nextVisit = (nextVisit + 1) % visitOrder.length;
-      untilVisit = timeBetweenVisits();
-      if (!visitorCels[name].naturalWidth) return;
-      windowVisit = beginWindowVisit(name);
+      lastVisitNumber = visitNumber;
+      if (visitorCels[name].naturalWidth) windowVisit = beginWindowVisit(name, visitNumber === 0 && previewIndex >= 0);
     }
+    if (!windowVisit) return;
+    windowVisit.age = sinceFirst - visitNumber * secondsPerVisit;
     const { age, start, direction, speed, stopDistance, travel } = windowVisit;
     const ramp = .72;
     const arrival = stopDistance / speed + ramp / 2;
@@ -694,17 +699,16 @@
     ctx.translate(x, 0);
     ctx.scale(direction, 1);
     if (windowVisit.name === 'rudolph') drawRudolph(ctx, x, stride, walking, look, atPane);
-    else drawGrinch(ctx, stride, walking, look, atPane, stopTime, leaving);
+    else drawGrinch(ctx, stride, walking, look, atPane, stopTime);
     ctx.restore();
   }
 
-  function drawGrinch(ctx, stride, walking, look, atPane, stopTime, leaving) {
+  function drawGrinch(ctx, stride, walking, look, atPane, stopTime) {
     const phase = stride * Math.PI * 2;
     let cel = Math.floor((stride % 1) * 12);
-    if (atPane >= 0 && atPane <= stopTime) cel = 15 - Math.round(look * 3);
-    else if (leaving > 0 && leaving < 1.65) {
-      // He touches his cap on the first two steps away from the window.
-      cel = 15 + Math.round(8 * Math.sin(Math.PI * leaving / 1.65));
+    if (atPane >= 0 && atPane <= stopTime) {
+      cel = look >= .5 ? 12 : 13;
+      if (atPane > .08 && atPane < .20) cel = 14;
     }
 
     const bob = walking * (Math.cos(phase * 2) - 1) * 1.65;
@@ -807,7 +811,7 @@
     const dt = Math.min(.05, elapsed);
     const wind = 5+Math.sin(seconds*.17)*7+Math.sin(seconds*.41+1.7)*3+Math.sin(seconds*.093+3.4)*5;
     drawFlakes(ctx, distantSnow, seconds, dt, wind);
-    drawWindowVisitor(ctx, elapsed);
+    drawWindowVisitor(ctx, seconds);
     drawFlakes(ctx, foregroundSnow, seconds, dt, wind);
     drawWindowGlass(ctx, windowVisit);
     ctx.restore();

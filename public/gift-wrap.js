@@ -11,10 +11,10 @@
     ['Who tells frosty jokes?', 'A stand-up snowmedian does!'],
     ['What did one mitten say to the other?', 'I’ve got you covered!'],
     ['How did the reindeer do in school?', 'She got straight sleighs!'],
-    ['What music do presents like?', 'They love wrap music!'],
-    ['What do snowmen read?', 'They read The Daily Flurry!'],
-    ['How does a tree stay warm?', 'It wears a fir coat!'],
-    ['How did the bell answer the phone?', 'It said, “Give me a ring!”'],
+    ['What did one snowman say to the other?', 'Do you smell carrots?'],
+    ['What do sheep sing in December?', 'Fleece Navidad!'],
+    ['Why did the cookie go to the nurse?', 'It was feeling crumby!'],
+    ['Why did the choir bring a ladder?', 'The notes were too high!'],
     ['Enjoy your break and be safe.']
   ];
   const days = [30, 1, 2, 3, 4, 7, 8, 9, 10, 11, 14, 15, 16, 17, 18];
