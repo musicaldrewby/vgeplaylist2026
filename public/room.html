@@ -9,6 +9,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=41bb653963fb">
   <link rel="stylesheet" href="mixtape.css">
+  <link rel="stylesheet" href="compact-library.css">
   <script src="playlist.js?v=36f491aa5af0" defer></script>
   <script src="play-counts.js?v=6de84b784d92" defer></script>
   <script src="app.js?v=b443bd031820" defer></script>
@@ -100,6 +101,7 @@
       <div class="library-shell">
         <div class="library-heading">
           <div><p class="eyebrow" id="collection-count">32 SONGS · 106 MIN 21 SEC</p><h2 id="library-heading">Song Library<svg class="library-hat" viewBox="0 0 96 76" aria-hidden="true"><path d="M12 49Q24 4 52 9Q78 7 84 53L72 54Q70 25 55 27L62 51Z" fill="#d95d50"/><path d="M12 49Q36 42 63 51L61 65Q35 56 9 62Z" fill="#f4e4c4"/><circle cx="83" cy="57" r="9" fill="#f4e4c4"/></svg></h2><span class="menu-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="popularity-note"><p><span aria-hidden="true">🔥</span> Flames mark our top 10 tracks!</p><small id="popularity-status">Finding our school’s favorites…</small></div>
           <div class="library-buttons">
             <button class="cream-button" id="play-all"><svg class="icon"><use href="#i-play"/></svg>Play All</button>
             <button class="wine-button" id="shuffle-all" aria-pressed="false"><svg class="icon"><use href="#i-shuffle"/></svg>Shuffle</button>
@@ -107,7 +109,6 @@
         </div>
         <div class="library-layout">
           <div class="library-list-panel">
-            <div class="popularity-note"><p><span aria-hidden="true">🔥</span> Flames mark our top 10 tracks!</p><small id="popularity-status">Finding our school’s favorites…</small></div>
             <div class="filters">
               <label class="search-wrap"><svg class="icon"><use href="#i-search"/></svg><input id="song-search" type="search" placeholder="Search songs, artists or teachers" aria-label="Search songs, artists or teachers" autocomplete="off"></label>
               <label class="teacher-wrap"><span class="sr-only">Filter by requesting teacher</span><select id="teacher-filter"><option value="">All teachers</option></select><svg class="icon"><use href="#i-chevron"/></svg></label>
@@ -117,7 +118,7 @@
             <div id="empty-search" class="empty-search" hidden><h3>No songs found</h3><p>Try another title, artist or teacher.</p><button class="cream-button" id="clear-search">Clear search</button></div>
             <div class="collection-footer"><span id="showing-count"></span><span aria-hidden="true">·</span><span>More holiday favorites to come</span></div>
           </div>
-          <aside class="now-panel" aria-label="Now playing and up next">
+          <details class="compact-queue"><summary>My playlist / Up next</summary><aside class="now-panel" aria-label="Now playing and up next">
             <p class="eyebrow" id="now-status">READY TO PLAY</p>
             <div class="sleeve"><img id="now-art" alt="Artwork for the selected song"><div class="sleeve-shine"></div></div>
             <h3 id="now-title">Hallelujah</h3><p id="now-artist">Pentatonix</p>
@@ -127,7 +128,7 @@
             <button class="text-button" id="play-queue" hidden>Play queue</button>
             <ol id="up-next"></ol>
             <button class="fire-link" data-view="fireplace"><svg class="icon"><use href="#i-fire"/></svg>Listen by the fire</button>
-          </aside>
+          </aside></details>
         </div>
       </div>
     </section>
