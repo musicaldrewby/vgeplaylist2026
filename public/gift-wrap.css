@@ -118,3 +118,8 @@ body[data-view=gifts] .site-header { display: none; }
 .room-world[data-lights=off] .butter-shape::after { opacity:1; }
 .room-world[data-lights=off] .butter-squishy::before { opacity:.84; }
 .butter-squishy:active .butter-shape { transform:scale(1.11,.65) skewX(-3deg); transition-duration:.09s; }
+
+#butter-shower {
+  position:absolute; inset:0; width:100%; height:100%; z-index:4; pointer-events:none;
+}
+.room-world[data-lights=off] #butter-shower { filter:brightness(.76) saturate(.92); }

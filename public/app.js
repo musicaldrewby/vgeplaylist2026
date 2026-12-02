@@ -62,6 +62,9 @@
   try { setRoomLights(localStorage.getItem('grizzly-room-lights') !== 'off', false); } catch (_) {}
   const butter = document.querySelector('.butter-squishy');
   const butterShape = butter.querySelector('.butter-shape');
+  const butterFairy = new ButterFairyVisit({
+    button: butter, canvas: $('butter-shower'), player: music, notify: toast, fitCanvas, reducedMotion
+  });
   let butterRelease;
   butter.addEventListener('pointerdown', () => butterRelease?.cancel());
   butter.addEventListener('click', () => {
@@ -395,7 +398,10 @@
     if (state.view === 'gifts' && view !== 'gifts' && location.pathname.endsWith('/gift-wrap.html')) {
       history.replaceState(null, '', 'room.html');
     }
-    if (state.view !== view) lastSnowTime = undefined;
+    if (state.view !== view) {
+      lastSnowTime = undefined;
+      if (view !== 'home' && butterFairy.startedAt !== null) butterFairy.stop();
+    }
     state.view = view;
     if (view === 'library') playCounts?.refresh();
     document.body.dataset.view = view;
@@ -431,6 +437,15 @@
     const scale = Math.max(box.width / 1672, box.height / 941);
     $('room-world').style.width = 1672 * scale + 'px';
     $('room-world').style.height = 941 * scale + 'px';
+    const world = $('room-world').getBoundingClientRect();
+    const visibleRight = (box.right-world.left)/scale;
+    butterFairy.paneCenter = visibleRight < 1070 ? 880 : 1005;
+    // Keep the fidget on the table and within reach when a narrow screen crops the room.
+    butter.style.left = Math.min(1032, visibleRight-118)/1672*100 + '%';
+    const mobileNav = document.querySelector('.mobile-room-nav').getBoundingClientRect();
+    const bottomLimit = mobileNav.height ? mobileNav.top : box.bottom;
+    const bottomInRoom = (bottomLimit-world.top)/scale;
+    butter.style.top = Math.min(771,bottomInRoom-53)/941*100 + '%';
     // The lamp can fall outside the room's cover crop on a narrow display.
     const lamp = $('room-lamp-switch').getBoundingClientRect();
     const visibleWidth = Math.max(0, Math.min(lamp.right, box.right) - Math.max(lamp.left, box.left));
@@ -534,7 +549,7 @@
   music.addEventListener('ended', () => nextSong(true));
   music.addEventListener('error', () => { statusError = 'SONG UNAVAILABLE'; updatePlaying(); toast('This audio file could not load. Try the next song.'); });
   window.addEventListener('resize', resizeRoom);
-  window.addEventListener('pagehide', save);
+  window.addEventListener('pagehide', () => { save(); butterFairy.stop(); });
   document.addEventListener('pointermove', () => { if (state.view === 'fireplace') wakeFire(); }, { passive: true });
   document.addEventListener('pointerdown', wakeFire, { passive: true });
   document.addEventListener('focusin', wakeFire);
@@ -831,10 +846,10 @@
   const fireContext = fireSampler.getContext('2d', { willReadFrequently:true });
   let lastFireSample = 0;
   let firelight = .3;
-  function drawWindowSnow(seconds) {
+  function drawWindowSnow(seconds, fairyAge) {
     const {ctx,width:w,height:h}=fitCanvas($('window-snow'));
     ctx.clearRect(0,0,w,h);
-    if (reducedMotion) return;
+    if (reducedMotion && fairyAge < 0) return;
     ctx.save();
     ctx.scale(w/1672,h/941);
     ctx.clip(glassMask);
@@ -843,10 +858,15 @@
     lastSnowTime = seconds;
     const dt = Math.min(.05, elapsed);
     const wind = 5+Math.sin(seconds*.17)*7+Math.sin(seconds*.41+1.7)*3+Math.sin(seconds*.093+3.4)*5;
-    drawFlakes(ctx, distantSnow, seconds, dt, wind);
-    drawWindowVisitor(ctx, seconds);
-    drawFlakes(ctx, foregroundSnow, seconds, dt, wind);
-    drawWindowGlass(ctx, windowVisit);
+    if (!reducedMotion) {
+      drawFlakes(ctx, distantSnow, seconds, dt, wind);
+      drawWindowVisitor(ctx, seconds);
+    }
+    butterFairy.drawOutside(ctx, fairyAge);
+    if (!reducedMotion) {
+      drawFlakes(ctx, foregroundSnow, seconds, dt, wind);
+      drawWindowGlass(ctx, windowVisit);
+    }
     ctx.restore();
   }
   function drawFlakes(ctx, flakes, seconds, dt, wind) {
@@ -922,7 +942,9 @@
     lastFrame=timestamp;
     const seconds=reducedMotion?0:timestamp/1000;
     if(state.view==='home') {
-      drawWindowSnow(seconds);
+      const fairyAge = butterFairy.age();
+      drawWindowSnow(seconds, fairyAge);
+      butterFairy.drawInside(fairyAge);
       drawCoffeeSteam(seconds);
       syncFirelight(timestamp);
     }
