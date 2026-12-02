@@ -572,6 +572,8 @@
       description: 'The Goldbergs share Hanukkah dinner around a table with lit menorahs', loopMs: 3920 },
     { title: 'The Nightmare Before Christmas', src: 'assets/tv/nightmare-before-christmas.gif',
       description: 'Jack Skellington holds up strands of colorful Christmas lights', loopMs: 3000 },
+    { title: 'Dancing Bear', src: 'assets/tv/dancing-bear.gif',
+      description: 'A bear dances across a holiday ballet stage', loopMs: 8760 },
   ];
   const tvImages = [$('room-tv-image'), $('big-tv-image')];
   let channelIndex = 0;

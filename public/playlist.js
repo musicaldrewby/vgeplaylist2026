@@ -407,5 +407,29 @@ window.GRIZZLY_TRACKS = [
     "youtubeUrl": "https://www.youtube.com/watch?v=wSgTCG4M_4I",
     "art": "assets/yt-wSgTCG4M_4I.webp",
     "leadingSilenceTrimSeconds": 0.783855
+  },
+  {
+    "id": "yt-MGanJGGVSrw",
+    "title": "Ho Ho Ho",
+    "artist": "Sia",
+    "requestedBy": [
+      "Reyna Trujillo"
+    ],
+    "src": "music/sia-ho-ho-ho--MGanJGGVSrw.mp3",
+    "durationSeconds": 207.936,
+    "youtubeUrl": "https://www.youtube.com/watch?v=MGanJGGVSrw",
+    "art": "assets/yt-MGanJGGVSrw.webp"
+  },
+  {
+    "id": "yt-YiadNVhaGwk",
+    "title": "Run Rudolph Run",
+    "artist": "Chuck Berry",
+    "requestedBy": [
+      "Lockhart"
+    ],
+    "src": "music/chuck-berry-run-rudolph-run--YiadNVhaGwk.mp3",
+    "durationSeconds": 177.408,
+    "youtubeUrl": "https://www.youtube.com/watch?v=YiadNVhaGwk",
+    "art": "assets/yt-YiadNVhaGwk.webp"
   }
 ];
