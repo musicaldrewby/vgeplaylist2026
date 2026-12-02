@@ -1,0 +1,7 @@
+.trivia-box{position:absolute;left:34.2%;top:79.8%;width:6.1%;aspect-ratio:160/90;z-index:3;display:block;transform:rotate(-7deg);filter:drop-shadow(4px 7px 3px #1e0d09b3);transition:filter .6s,transform .2s;touch-action:manipulation}
+.trivia-box svg{width:100%;height:100%;display:block;overflow:visible}
+.trivia-box:hover{transform:rotate(-7deg) translateY(-3px)}
+.trivia-box:focus-visible{outline:3px solid #ffe3a0;outline-offset:6px;border-radius:8px}
+.room-world[data-lights=off] .trivia-box{filter:brightness(.58) sepia(.18) saturate(.85) drop-shadow(4px 7px 3px #120b09d9)}
+.trivia-mobile{display:flex;align-items:center;gap:6px}
+@media(prefers-reduced-motion:reduce){.trivia-box{transition:none}}

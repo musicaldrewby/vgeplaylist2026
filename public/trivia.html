@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#62405e">
+  <title>Hometown Holiday Trivia · Grizzly Playlist</title>
+  <link rel="stylesheet" href="trivia.css">
+  <link rel="stylesheet" href="trivia-board.css?v=center-answers-1">
+  <link rel="preload" as="image" href="assets/teacher-trivia-board.webp">
+  <script type="module" src="trivia.js?v=bell-controls-2"></script>
+</head>
+<body>
+  <header class="toolbar">
+    <a href="room.html">Back to the room</a>
+
+    <button id="sound-toggle" type="button" aria-pressed="true">Sound on</button>
+    <button id="fullscreen" type="button">Full screen</button>
+  </header>
+  <main>
+    <section id="setup" class="setup" aria-labelledby="title">
+      <h1 id="title">Hometown<br><em>Holiday Trivia</em></h1>
+      <div class="team-inputs">
+        <label class="red">Left side<input id="name-left" maxlength="24" value="Team Red Chile" autocomplete="off"></label>
+        <span class="versus">vs.</span>
+        <label class="green">Right side<input id="name-right" maxlength="24" value="Team Green Chile" autocomplete="off"></label>
+      </div>
+      <button class="primary start" id="start" type="button">Play</button>
+      <button class="resume" id="resume" type="button" hidden>Resume saved game</button>
+      <p class="storage-note" id="storage-note" hidden>Browser storage is unavailable. This game works, but it won’t survive a refresh.</p>
+      <details class="how"><summary>How to play</summary><ol><li>Stand on opposite sides. One player or a whole team can play each side.</li><li>Ring your bell as soon as you know the answer.</li><li>First to ring gets to answer. Tap your answer in the middle of the board.</li><li>A correct answer earns one point. A missed answer gives the other team a chance.</li><li>After 10 questions, the higher score wins. A tie means shared champions!</li></ol><p>No speed timer.</p></details>
+      <details class="sound-check"><summary>Check sounds</summary><div class="sound-tests"><button id="test-buzzer" type="button">Single bell</button><button id="test-correct" type="button">Correct-answer bells</button></div></details>
+      <button id="review" class="text-button" type="button">Questions & answers</button>
+    </section>
+    <section id="game" class="game" aria-label="Two-team holiday trivia" hidden>
+      <aside class="team red" id="team-left" aria-label="Left team">
+        <div class="team-scoreboard"><h2 id="left-name"></h2><div class="score"><span id="left-score">0</span><span>POINTS</span></div></div>
+        <button class="buzzer" id="buzz-left" type="button"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M16 91Q18 82 27 80H133Q145 83 145 94L140 101H20Z" fill="#59443b" stroke="#30231f" stroke-width="3"/><path d="M28 79C29 44 47 29 76 28V19H66V12H94V19H84V28C114 30 131 49 132 79Z" fill="#e3bb59" stroke="#58422b" stroke-width="3" stroke-linejoin="round"/><path d="M44 65Q45 45 63 40" fill="none" stroke="#fff1bf" stroke-width="9" stroke-linecap="round"/><path d="M26 78Q80 84 135 78" fill="none" stroke="#58422b" stroke-width="4"/></svg><span>Ring!</span></button>
+        <p class="team-hint" id="left-hint"></p>
+      </aside>
+      <article class="question-card">
+        <div class="question-top"><span id="round-count"></span><span id="category"></span></div>
+        <div class="progress" id="progress" aria-label="Round progress"></div>
+        <h2 id="question" tabindex="-1"></h2>
+        <ol class="choices" id="choices" aria-label="Answer choices"></ol>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+
+        <div class="host-controls"><button class="primary" id="next-question" type="button" hidden>Next question</button><button class="text-button" id="pass" type="button">Reveal / pass</button></div>
+      </article>
+      <aside class="team green" id="team-right" aria-label="Right team">
+        <div class="team-scoreboard"><h2 id="right-name"></h2><div class="score"><span id="right-score">0</span><span>POINTS</span></div></div>
+        <button class="buzzer" id="buzz-right" type="button"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M16 91Q18 82 27 80H133Q145 83 145 94L140 101H20Z" fill="#59443b" stroke="#30231f" stroke-width="3"/><path d="M28 79C29 44 47 29 76 28V19H66V12H94V19H84V28C114 30 131 49 132 79Z" fill="#e3bb59" stroke="#58422b" stroke-width="3" stroke-linejoin="round"/><path d="M44 65Q45 45 63 40" fill="none" stroke="#fff1bf" stroke-width="9" stroke-linecap="round"/><path d="M26 78Q80 84 135 78" fill="none" stroke="#58422b" stroke-width="4"/></svg><span>Ring!</span></button>
+        <p class="team-hint" id="right-hint"></p>
+      </aside>
+    </section>
+    <section id="results" class="results" aria-labelledby="winner" hidden>
+      <h1 id="winner" tabindex="-1"></h1>
+      <div class="final-scores" id="final-scores"></div>
+      <button id="again" class="primary" type="button">Play another 10</button>
+      <a class="return-link" href="room.html">Back to the holiday room</a>
+    </section>
+  </main>
+  <footer id="game-footer" hidden><button id="restart" class="text-button" type="button">New game</button></footer>
+  <dialog id="review-dialog" aria-labelledby="review-title"><div class="dialog-head"><h2 id="review-title">The 30-question deck</h2><button type="button" id="close-review">Close</button></div><p>Each game picks 10 questions across different topics. These are holiday favorites and local traditions; not every food or custom is exclusive to New Mexico or December.</p><ol id="question-bank"></ol><p class="sources-note">Bell recording: <a href="https://freesound.org/people/tonmayster/sounds/685111/" target="_blank" rel="noopener noreferrer">desk bell center.mp3 by tonmayster</a>, CC0. Trimmed and volume-adjusted; repeated three times for correct answers.</p><p class="sources-note">Sources checked December 2, 2026. Event questions describe traditions, not this year’s dates or ticket prices.</p></dialog>
+  <dialog id="restart-dialog" aria-labelledby="restart-title"><h2 id="restart-title">Start a new game?</h2><p>This clears the current scores and draws a new set of 10 questions.</p><div class="dialog-actions"><button id="cancel-restart" type="button">Keep playing</button><button id="confirm-restart" type="button" class="primary">New game</button></div></dialog>
+  <p id="audio-notice" class="audio-notice" role="status" hidden>Sound couldn’t play. Check your device audio, then try a sound button.</p>
+  <audio id="audio-buzzer" preload="auto" src="assets/trivia-audio/single-bell.mp3"></audio>
+  <audio id="audio-correct" preload="auto" src="assets/trivia-audio/correct-bells.mp3"></audio>
+  <noscript>Please enable JavaScript to play the trivia game.</noscript>
+</body>
+</html>

@@ -1,0 +1,8 @@
+Buzzer: buzzer.wav by Philip_Daniels, CC0. https://freesound.org/people/Philip_Daniels/sounds/259290/
+Recorded with Realtek headset per uploader. Trimmed to a short buzz; normalized and faded.
+Correct: desk bell center.mp3 by tonmayster, CC0. https://freesound.org/people/tonmayster/sounds/685111/
+Recording of a service desk bell. Three overlapping strikes at 0, 260 and 520ms; normalized and faded.
+License: https://creativecommons.org/publicdomain/zero/1.0/
+No oscillator-generated sounds.
+
+Single bell: same CC0 desk-bell recording by tonmayster, trimmed to 1.3 seconds and normalized. The game now uses bell recordings for both ring-in and correct answers.
