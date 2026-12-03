@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#62405e">
   <title>Hometown Holiday Trivia · Grizzly Playlist</title>
   <link rel="stylesheet" href="trivia.css">
-  <link rel="stylesheet" href="trivia-board.css?v=center-answers-1">
+  <link rel="stylesheet" href="trivia-board.css?v=winner-glow-1">
   <link rel="preload" as="image" href="assets/teacher-trivia-board.webp">
-  <script type="module" src="trivia.js?v=bell-controls-2"></script>
+  <script type="module" src="trivia.js?v=winner-glow-1"></script>
 </head>
 <body>
   <header class="toolbar">
@@ -54,6 +54,7 @@
       </aside>
     </section>
     <section id="results" class="results" aria-labelledby="winner" hidden>
+      <p class="results-heading">Game complete!</p>
       <h1 id="winner" tabindex="-1"></h1>
       <div class="final-scores" id="final-scores"></div>
       <button id="again" class="primary" type="button">Play another 10</button>

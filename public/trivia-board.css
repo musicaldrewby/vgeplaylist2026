@@ -78,3 +78,21 @@ footer{padding:0 6vw 22px;min-height:62px;background:none;justify-content:center
 .choice-button:active:not(:disabled){background:#dfc9e4}
 .choice-button:focus-visible{outline:3px dashed #795684;outline-offset:3px}
 .team-hint{margin-top:22px}
+
+/* Keep the winning bell bright even while both buzzers are locked. */
+.team{--team-glow:#ff8a93}.team.green{--team-glow:#9ae687}
+.team.is-active .team-scoreboard,.team.is-correct .team-scoreboard{outline:4px solid #ffe69b;outline-offset:5px;box-shadow:0 0 18px 5px var(--team-glow)}
+.team.is-active .buzzer,.team.is-correct .buzzer{filter:none;opacity:1;border-color:#a77b22;outline:5px solid #ffe69b;outline-offset:5px;background:#fff8d9;box-shadow:0 0 25px 8px var(--team-glow)}
+.team.is-active .team-hint,.team.is-correct .team-hint{background:#fff2bc;color:#352332;font-size:clamp(23px,2.2vw,30px)}
+.results{width:calc(100% - 14vw);max-width:920px;scroll-margin-top:24px;border:4px solid #d9ac40;box-shadow:0 0 0 6px #fff5cb,0 0 40px #ffd86b99,4px 7px 3px #21112a66}
+.results-heading{font:700 clamp(27px,3vw,40px)/1.1 SchoolCutout,Arial,sans-serif;color:#654066;margin:10px 0}
+.results h1{font-size:clamp(42px,6vw,82px);overflow-wrap:anywhere}
+.results[data-winner="red"] h1{color:#982f42}.results[data-winner="green"] h1{color:#306439}
+.final-scores>div{color:#45303e;min-width:0;overflow-wrap:anywhere}
+.final-scores small{display:block;font:700 22px TeacherMarker,cursive;margin-bottom:10px;color:#574452}
+.final-scores>div.is-winner{outline:4px solid #b78a24;outline-offset:4px;background:#fff1be;box-shadow:0 0 22px #e6b54c88}
+.final-scores strong{font-size:clamp(60px,7vw,92px)}
+@media(prefers-reduced-motion:no-preference){
+  .team.is-active .buzzer,.team.is-correct .buzzer,.team.is-active .team-scoreboard,.team.is-correct .team-scoreboard{animation:team-glow 1.5s ease-in-out infinite}
+  @keyframes team-glow{0%,100%{box-shadow:0 0 14px 3px var(--team-glow)}50%{box-shadow:0 0 36px 12px var(--team-glow)}}
+}

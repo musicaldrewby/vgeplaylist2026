@@ -6,6 +6,7 @@ const storageKey = 'grizzly-hometown-trivia-v1';
 const defaults = ['Team Red Chile','Team Green Chile'];
 let state = null;
 let saved = null;
+let finishTimer = null;
 try {
   const value = JSON.parse(localStorage.getItem(storageKey) || 'null');
   if (validSavedGame(value, questions)) {
@@ -52,7 +53,10 @@ function send(action) {
   if (action.type === 'next' || action.type === 'pass') stopSounds();
   persist(); render();
   if (state.index !== before.index) $('question').focus({preventScroll:true});
-  if (state.phase === 'finished') $('winner').focus({preventScroll:true});
+  if (state.phase === 'finished') {
+    $('winner').focus({preventScroll:true});
+    $('results').scrollIntoView({block:'start', behavior:'instant'});
+  }
 }
 function start() {
   stopSounds();
@@ -61,14 +65,21 @@ function start() {
   state = newGame(questions, names); persist(); render(); $('question').focus({preventScroll:true});
 }
 function render() {
+  window.clearTimeout(finishTimer);
+  finishTimer = null;
   const finished = state.phase === 'finished';
   $('setup').hidden = true; $('game').hidden = finished; $('results').hidden = !finished; $('game-footer').hidden = finished;
   if (finished) {
     const tie = state.scores[0] === state.scores[1];
+    const winnerIndex = tie ? null : state.scores[0] > state.scores[1] ? 0 : 1;
+    $('results').dataset.winner = tie ? 'tie' : winnerIndex === 0 ? 'red' : 'green';
     $('winner').textContent = tie ? 'Both teams win!' : `${state.names[state.scores[0] > state.scores[1] ? 0 : 1]} wins!`;
     $('final-scores').replaceChildren(...state.names.map((name,i) => {
       const box=document.createElement('div'), label=document.createElement('span'), score=document.createElement('strong');
-      label.textContent=name;score.textContent=state.scores[i];box.append(label,score);return box;
+      box.classList.toggle('is-winner', tie || i === winnerIndex);
+      const caption=document.createElement('small');
+      caption.textContent=tie?'Shared winners':i===winnerIndex?'Winner':'Final score';
+      label.textContent=name;score.textContent=state.scores[i];box.append(caption,label,score);return box;
     }));
     return;
   }
@@ -91,17 +102,28 @@ function render() {
   }));
   for (const [i,side] of ['left','right'].entries()) {
     $(`${side}-name`).textContent=state.names[i];$(`${side}-score`).textContent=state.scores[i];
-    $(`team-${side}`).classList.toggle('is-active',state.active===i&&state.phase==='answering');
+    const answering = state.active===i&&state.phase==='answering';
+    const correct = state.active===i&&state.phase==='resolved';
+    $(`team-${side}`).classList.toggle('is-active',answering);
+    $(`team-${side}`).classList.toggle('is-correct',correct);
+    $(`buzz-${side}`).querySelector('span').textContent=correct?'Correct!':answering?'Your turn!':'Ring!';
     const eligible=state.phase==='open'&&!state.attempted.includes(i);
     $(`buzz-${side}`).disabled=!eligible;
     $(`buzz-${side}`).setAttribute('aria-label',`${state.names[i]} bell`);
     const hint = $(`${side}-hint`);
-    hint.hidden = eligible;
-    hint.textContent = state.phase==='resolved'?'Ready for the next question':state.phase==='answering'?(state.active===i?'Tap an answer in the middle.':'The other team is answering'):eligible?'':'You already had a turn.';
+    hint.hidden = eligible || (state.phase==='resolved' && !correct);
+    hint.textContent = state.phase==='resolved'?(correct?'+1 point!':''):state.phase==='answering'?(state.active===i?'Tap an answer in the middle.':'The other team is answering'):eligible?'':'You already had a turn.';
   }
   $('status').textContent=typeof state.message==='string'?state.message.replace('Choose an answer on your side.', 'Tap your answer in the middle.'):'Ready to continue.';
   $('next-question').hidden=state.phase!=='resolved';$('pass').hidden=state.phase==='resolved';
-  $('next-question').textContent=state.index===9?'See the winners':'Next question';
+  $('next-question').textContent=state.index===9?'Show results now':'Next question';
+  // Leave time to see the final answer, then always reveal the result.
+  if (state.index===9 && state.phase==='resolved') {
+    const finalState = state;
+    finishTimer = window.setTimeout(() => {
+      if (state === finalState) send({type:'next'});
+    }, 3500);
+  }
 }
 for (const [team,side] of ['left','right'].entries()) {
   const buzz=$(`buzz-${side}`);
