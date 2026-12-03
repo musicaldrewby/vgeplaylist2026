@@ -431,5 +431,17 @@ window.GRIZZLY_TRACKS = [
     "durationSeconds": 177.408,
     "youtubeUrl": "https://www.youtube.com/watch?v=YiadNVhaGwk",
     "art": "assets/yt-YiadNVhaGwk.webp"
+  },
+  {
+    "id": "yt-VkGD-FpYoLA",
+    "title": "My Only Wish (This Year)",
+    "artist": "Britney Spears",
+    "requestedBy": [
+      "Krystal"
+    ],
+    "src": "music/britney-spears-my-only-wish-this-year--VkGD-FpYoLA.mp3",
+    "durationSeconds": 251.496,
+    "youtubeUrl": "https://www.youtube.com/watch?v=VkGD-FpYoLA",
+    "art": "assets/yt-VkGD-FpYoLA.webp"
   }
 ];
