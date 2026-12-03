@@ -589,6 +589,8 @@
       description: 'Jack Skellington holds up strands of colorful Christmas lights', loopMs: 3000 },
     { title: 'Dancing Bear', src: 'assets/tv/dancing-bear.gif',
       description: 'A bear dances across a holiday ballet stage', loopMs: 8760 },
+    { title: 'Happy Holidays, Vista Grande Grizzlies', src: 'assets/tv/grizzlies-happy-holidays.gif',
+      description: 'Glowing Happy Holidays, Vista Grande Grizzlies lettering with falling snow', loopMs: 8000 },
   ];
   const tvImages = [$('room-tv-image'), $('big-tv-image')];
   let channelIndex = 0;
