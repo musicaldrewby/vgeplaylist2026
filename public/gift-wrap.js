@@ -5,7 +5,7 @@
     ['How do snowmen travel?', 'They go by icicle!'],
     ['Which elf likes to rap?', 'The gift wrapper does!'],
     ['What do snowmen order on taco night?', 'They order brrr-itos!'],
-    ['What do bells eat for breakfast?', 'They eat jingle rolls!'],
+    ['What do snowmen wear on their heads?', 'They wear ice caps!'],
     ['What is a tree’s favorite candy?', 'It loves orna-mints!'],
     ['Why did the cocoa blush?', 'It was hot chocolate!'],
     ['Who tells frosty jokes?', 'A stand-up snowmedian does!'],
