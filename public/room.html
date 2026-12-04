@@ -11,11 +11,13 @@
   <link rel="stylesheet" href="mixtape.css">
   <link rel="stylesheet" href="compact-library.css">
   <link rel="stylesheet" href="trivia-room.css">
+  <link rel="stylesheet" href="tv-weather.css?v=d1b1c184fcae">
   <link rel="preload" as="image" href="assets/tv/grizzly-tv-thanks-for-watching.gif" fetchpriority="low">
   <script src="playlist.js?v=fec2b72634c3" defer></script>
   <script src="play-counts.js?v=6de84b784d92" defer></script>
   <script src="butter-fairy.js" defer></script>
-  <script src="app.js?v=43a6242ca305" defer></script>
+  <script src="tv-weather.js?v=7d1595821ccf" defer></script>
+  <script src="app.js?v=bc3c2b2989ac" defer></script>
   <link rel="stylesheet" href="gift-wrap.css?v=butter-visit-1">
   <script src="gift-wrap.js?v=0360a7ad1412" defer></script>
 </head>
@@ -86,6 +88,7 @@
           <canvas id="butter-shower" aria-hidden="true" hidden></canvas>
           <button class="tv-screen" id="tv-screen" aria-label="Open holiday TV">
             <img id="room-tv-image" class="tv-media" src="assets/tv/grizzlies-happy-holidays.gif" alt="Glowing Happy Holidays, Vista Grande Grizzlies lettering with falling snow" width="480" height="270">
+            <span class="tv-weather" data-tv-weather hidden></span>
             <span class="scanlines"></span>
           </button>
           <button id="room-lamp-switch" class="room-lamp-switch" aria-label="Room lamp" aria-pressed="true" title="Turn off room lights (L)"></button>
@@ -178,8 +181,9 @@
   <div id="toast" role="status" aria-live="polite"></div>
   <dialog id="tv-dialog" class="tv-dialog">
     <div class="dialog-heading"><div><p class="eyebrow">A LITTLE HOLIDAY NOSTALGIA</p><h2>Holiday TV</h2></div><button class="icon-button" data-close-dialog aria-label="Close TV"><svg class="icon"><use href="#i-close"/></svg></button></div>
-    <div class="big-tv"><div class="big-tv-screen"><img id="big-tv-image" class="tv-media" src="assets/tv/grizzlies-happy-holidays.gif" alt="Glowing Happy Holidays, Vista Grande Grizzlies lettering with falling snow" width="480" height="270"><span class="scanlines"></span></div><div class="tv-speaker"><div class="tv-knob"></div><span>GRIZZLY<br>TELEVISION</span></div></div>
+    <div class="big-tv"><div class="big-tv-screen"><img id="big-tv-image" class="tv-media" src="assets/tv/grizzlies-happy-holidays.gif" alt="Glowing Happy Holidays, Vista Grande Grizzlies lettering with falling snow" width="480" height="270"><span class="tv-weather" data-tv-weather hidden></span><span class="scanlines"></span></div><div class="tv-speaker"><div class="tv-knob"></div><span>GRIZZLY<br>TELEVISION</span></div></div>
     <div class="tv-controls"><span id="channel-label">Happy Holidays, Vista Grande Grizzlies</span></div>
+    <p id="tv-weather-credit" hidden>School-area conditions from <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>. Checks every 10 minutes.</p>
   </dialog>
   <dialog id="about-dialog" class="about-dialog">
     <div class="dialog-heading"><div><p class="eyebrow">VISTA GRANDE ELEMENTARY</p><h2>A collection from our teachers</h2></div><button class="icon-button" data-close-dialog aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>

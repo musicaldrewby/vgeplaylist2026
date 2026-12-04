@@ -567,55 +567,65 @@
     for (const [action, handler] of Object.entries(actions)) { try { navigator.mediaSession.setActionHandler(action, handler); } catch (_) {} }
   }
   // Keep the two eight-second Grizzly messages opposite each other in the loop.
-  // Other clips fill 26.48s and 26.45s between them: a 68.93s cycle, with
-  // Happy Holidays at 0s and Thanks for watching at 34.48s. Rebalance by
-  // playback duration (not clip count) when changing this list.
+  // Weather plus clips fill 37.11s and 37.12s between them: a 90.23s cycle.
+  // Happy Holidays starts at 0s; Thanks for watching starts at 45.11s.
+  // Rebalance by playback duration (not clip count) when changing this list.
   const tvChannels = [
     { title: 'Happy Holidays, Vista Grande Grizzlies', src: 'assets/tv/grizzlies-happy-holidays.gif',
       description: 'Glowing Happy Holidays, Vista Grande Grizzlies lettering with falling snow', loopMs: 8000 },
+    { title: 'Vista Grande Weather', type: 'weather', loopMs: 12000 },
     { title: 'A Christmas Story', src: 'assets/tv/christmas-story.gif',
       description: 'The flagpole scene from A Christmas Story', loopMs: 8340 },
-    { title: 'QVC', src: 'assets/tv/qvc-shopping.gif',
-      description: 'Looping QVC television clip', loopMs: 5200 },
-    { title: 'The Polar Express', src: 'assets/tv/polar-express.gif',
-      description: 'The conductor punching a ticket on the Polar Express', loopMs: 4540 },
-    { title: 'A Christmas Story', src: 'assets/tv/pink-bunny-suit.gif',
-      description: 'Ralphie wearing the pink bunny suit in A Christmas Story', loopMs: 5400 },
+    { title: 'Blizzard Warning', src: 'assets/tv/blizzard-warning.gif',
+      description: 'A snowy street behind a TV graphic that reads “Blizzard Warning”', loopMs: 4070 },
+    { title: 'Mickey’s Christmas Carol', src: 'assets/tv/mickeys-christmas-carol.gif',
+      description: 'The Ghost of Christmas Present carries Scrooge McDuck through the snow', loopMs: 2940 },
     { title: 'The Nightmare Before Christmas', src: 'assets/tv/nightmare-before-christmas.gif',
       description: 'Jack Skellington holds up strands of colorful Christmas lights', loopMs: 3000 },
-    { title: 'Thanks for watching Grizzly TV', src: 'assets/tv/grizzly-tv-thanks-for-watching.gif',
-      description: 'A rotating news-style globe and silver lettering: Thanks for watching Grizzly TV', loopMs: 8000 },
     { title: 'Christmas Vacation', src: 'assets/tv/santa-by-the-tree.gif',
       description: 'A Santa hat beside a decorated tree in Christmas Vacation', loopMs: 2520 },
     { title: 'The Grinch', src: 'assets/tv/grinch.gif',
       description: 'The Grinch wearing a red Santa hat', loopMs: 4240 },
-    { title: 'Mickey’s Christmas Carol', src: 'assets/tv/mickeys-christmas-carol.gif',
-      description: 'The Ghost of Christmas Present carries Scrooge McDuck through the snow', loopMs: 2940 },
-    { title: 'Blizzard Warning', src: 'assets/tv/blizzard-warning.gif',
-      description: 'A snowy street behind a TV graphic that reads “Blizzard Warning”', loopMs: 4070 },
-    { title: 'The Goldbergs', src: 'assets/tv/goldbergs-hanukkah.gif',
-      description: 'The Goldbergs share Hanukkah dinner around a table with lit menorahs', loopMs: 3920 },
+    { title: 'Thanks for watching Grizzly TV', src: 'assets/tv/grizzly-tv-thanks-for-watching.gif',
+      description: 'A rotating news-style globe and silver lettering: Thanks for watching Grizzly TV', loopMs: 8000 },
+    { title: 'The Polar Express', src: 'assets/tv/polar-express.gif',
+      description: 'The conductor punching a ticket on the Polar Express', loopMs: 4540 },
+    { title: 'A Christmas Story', src: 'assets/tv/pink-bunny-suit.gif',
+      description: 'Ralphie wearing the pink bunny suit in A Christmas Story', loopMs: 5400 },
     { title: 'Dancing Bear', src: 'assets/tv/dancing-bear.gif',
       description: 'A bear dances across a holiday ballet stage', loopMs: 8760 },
+    { title: 'Holiday Dance', src: 'assets/tv/holiday-dance--WmkqburJqXziM.gif',
+      description: 'A dancer in a festive sweater beside wreath-covered doors', loopMs: 4500 }, // Three 1.5-second animation cycles.
+    { title: 'QVC', src: 'assets/tv/qvc-shopping.gif',
+      description: 'Looping QVC television clip', loopMs: 5200 },
+    { title: 'The Goldbergs', src: 'assets/tv/goldbergs-hanukkah.gif',
+      description: 'The Goldbergs share Hanukkah dinner around a table with lit menorahs', loopMs: 3920 },
+    { title: 'SpongeBob’s Christmas Dance', src: 'assets/tv/spongebob-christmas-dance--phmwMLY1kkkMg.gif',
+      description: 'SpongeBob dances in a Santa hat with swirling candy canes', loopMs: 4800 }, // Three 1.6-second animation cycles.
   ];
   const tvImages = [$('room-tv-image'), $('big-tv-image')];
   let channelIndex = 0;
 
   async function showTvChannel() {
     const channel = tvChannels[channelIndex];
-    for (const image of tvImages) {
-      if (image.getAttribute('src') !== channel.src) image.src = channel.src;
-      image.alt = channel.description;
-    }
+    const weather = channel.type === 'weather';
+    window.GrizzlyWeather?.show(weather);
+    for (const image of tvImages) image.hidden = weather;
     $('channel-label').textContent = channel.title;
-    // Start the single-pass timer when the animation is ready.
-    try {
-      await tvImages[0].decode();
-    } catch {
-      // Skip an unreadable clip and retry it on the next trip through the list.
-      channelIndex = (channelIndex + 1) % tvChannels.length;
-      window.setTimeout(showTvChannel, 1000);
-      return;
+    if (!weather) {
+      for (const image of tvImages) {
+        if (image.getAttribute('src') !== channel.src) image.src = channel.src;
+        image.alt = channel.description;
+      }
+      // Start each clip’s configured playback time when the animation is ready.
+      try {
+        await tvImages[0].decode();
+      } catch {
+        // Skip an unreadable clip and retry it on the next trip through the list.
+        channelIndex = (channelIndex + 1) % tvChannels.length;
+        window.setTimeout(showTvChannel, 1000);
+        return;
+      }
     }
     window.setTimeout(() => {
       channelIndex = (channelIndex + 1) % tvChannels.length;
