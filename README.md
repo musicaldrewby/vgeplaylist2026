@@ -8,7 +8,7 @@ Choose **Play the collection** to start the music in your classroom. Choose **So
 
 The complete classroom app lives in `public/`. The Sites server serves the room at `/room`. GitHub Pages uses the root `index.html` to open the same room. To preview locally, run `python -m http.server` from the repository root and open the address it prints.
 
-Edit `public/playlist.js` for songs and teacher credits, and `public/app.js` for TV order and playback. The six GIFs in `public/assets/tv/` each play once per rotation. Audio lives in `public/music/`.
+Edit `public/playlist.js` for songs and teacher credits, and `public/app.js` for TV order and playback. The 13 GIFs in `public/assets/tv/` each play once per rotation. The 68.93-second cycle starts with “Happy Holidays, Vista Grande Grizzlies”; “Thanks for watching Grizzly TV” starts at 34.48 seconds, leaving 26.48 and 26.45 seconds of other clips between the two messages. Keep these messages opposite each other by playback duration when adding TV clips. Audio lives in `public/music/`.
 
 ## Artwork and source
 
@@ -67,7 +67,7 @@ without changing its dynamics. The opening has 1.381 seconds below -55 dBFS;
 ## Removed text greetings
 
 The greeting composer, animated text overlays, polling and filtering code have been removed.
-The room TV and enlarged TV show the same six-clip rotation.
+The room TV and enlarged TV show the same 13-clip rotation.
 The old /api/greetings endpoint returns HTTP 410 for both reads and writes so older tabs
 cannot continue to broadcast. Applied database migrations are retained unchanged;
 no greeting data is read or written by the app.
