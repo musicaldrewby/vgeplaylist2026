@@ -496,7 +496,6 @@
     else setView('home');
   };
   window.addEventListener('popstate', () => setView(location.pathname.endsWith('/gift-wrap.html') ? 'gifts' : 'home'));
-  $('info-button').onclick = () => openDialog('about-dialog');
   $('home-play').onclick = togglePlay;
   $('play-pause').onclick = togglePlay;
   $('next').onclick = () => nextSong();
