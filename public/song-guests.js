@@ -74,17 +74,18 @@
   }
   function truck(c,picture,t,direction) {
     if(!picture.naturalWidth||t>10.5) return;
-    c.translate(direction===1?510+t*86:1658-t*86,232);
+    // The bottom of the glass is y=439–443. Let the sill hide the tire
+    // contact patches on both passes, with the TV in front of the truck.
+    const tireLine=143;
+    const streetY=446;
+    c.translate(direction===1?510+t*86:1658-t*86,streetY-tireLine);
     c.scale(direction,1);
     // Only the truck and a little loose powder move through the existing scenery.
-    const ground=143;
     for (let i=0;i<46;i++) {
       const k=(i*.317+t*1.1)%1;
       const x=(i%2?247:94)-k*(45+i%9*5);
-      oval(c,x,ground-85*k*(1-k)*(i%7)/7,2+k*3,1.4+k*2,'rgba(189,214,239,'+(.65*(1-k))+')');
+      oval(c,x,tireLine-85*k*(1-k)*(i%7)/7,2+k*3,1.4+k*2,'rgba(189,214,239,'+(.65*(1-k))+')');
     }
-    c.translate(0,Math.sin(t*7)*1.5+Math.cos(t*12)*.6);
-    c.rotate(.008*Math.sin(t*6.3));
     c.drawImage(picture,0,0,312,156);
     for(const x of [97,257]){
       c.save();c.translate(x,118);c.rotate(t*86/24);
