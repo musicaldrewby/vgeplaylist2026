@@ -1,7 +1,10 @@
 'use strict';
 
 class ButterFairyVisit {
-  constructor({button, canvas, player, notify, fitCanvas, reducedMotion}) {
+  constructor({button, canvas, player, notify, fitCanvas, reducedMotion, turns}) {
+    this.turns = turns;
+    this.button = button;
+    this.waiting = false;
     this.canvas = canvas;
     this.fitCanvas = fitCanvas;
     this.reducedMotion = reducedMotion;
@@ -58,15 +61,31 @@ class ButterFairyVisit {
       return;
     }
     this.loadAssets();
+    if (this.startedAt !== null) return;
+    this.waiting = true;
+    this.tryStart();
+  }
+
+  tryStart() {
+    if (!this.waiting || !this.turns.enter('fairy')) return;
+    this.waiting = false;
     this.notify('Look in the window! The Butter Fairy is here!');
     this.startedAt = performance.now();
+    this.button.dispatchEvent(new Event('fairy-arrived'));
     this.makePiles();
     this.canvas.hidden = false;
     this.wow.currentTime = 0;
     this.wow.play().catch(() => {});
   }
 
-  age() { return this.startedAt === null ? -1 : (performance.now() - this.startedAt) / 1000; }
+  age() {
+    if (this.waiting) this.tryStart();
+    if (this.startedAt === null) return -1;
+    const elapsed = (performance.now() - this.startedAt) / 1000;
+    // The shower indoors can finish after the window is clear.
+    if (elapsed > 4.05) this.turns.leave('fairy');
+    return elapsed;
+  }
 
   makePiles() {
     // Each base rests on a pictured surface in the 1672 by 941 room.
@@ -96,6 +115,8 @@ class ButterFairyVisit {
   }
 
   stop() {
+    this.waiting = false;
+    this.turns.leave('fairy');
     this.startedAt = null;
     this.canvas.hidden = true;
     this.wow.pause();

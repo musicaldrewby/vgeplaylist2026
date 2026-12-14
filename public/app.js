@@ -62,7 +62,9 @@
   try { setRoomLights(localStorage.getItem('grizzly-room-lights') !== 'off', false); } catch (_) {}
   const butter = document.querySelector('.butter-squishy');
   const butterShape = butter.querySelector('.butter-shape');
+  const windowTurns = new window.GrizzlyGuests.WindowTurns();
   const butterFairy = new ButterFairyVisit({
+    turns: windowTurns,
     button: butter, canvas: $('butter-shower'), player: music, notify: toast, fitCanvas, reducedMotion
   });
   let butterRelease;
@@ -400,7 +402,7 @@
     }
     if (state.view !== view) {
       lastSnowTime = undefined;
-      if (view !== 'home' && butterFairy.startedAt !== null) butterFairy.stop();
+      if (view !== 'home' && (butterFairy.waiting || butterFairy.startedAt !== null)) butterFairy.stop();
     }
     state.view = view;
     if (view === 'library') playCounts?.refresh();
@@ -566,17 +568,19 @@
     for (const [action, handler] of Object.entries(actions)) { try { navigator.mediaSession.setActionHandler(action, handler); } catch (_) {} }
   }
   // Keep the two eight-second Grizzly messages opposite each other in the loop.
-  // Each half includes 21s of station programming. Bumpers start at 0s and 66.11s.
+  // Each half includes 45 seconds of station features. Bumpers start at 0s and 90.11s.
   // Rebalance by playback duration (not clip count) when changing this list.
   const tvChannels = [
     { title: 'Happy Holidays, Vista Grande Grizzlies', src: 'assets/tv/grizzlies-happy-holidays.gif',
       description: 'Glowing Happy Holidays, Vista Grande Grizzlies lettering with falling snow', loopMs: 8000 },
     { title: 'Vista Grande Weather', type: 'weather', loopMs: 12000 },
+    { title: 'Grizzly Shorts', type: 'shorts', loopMs: 12000 },
     { title: 'A Christmas Story', src: 'assets/tv/christmas-story.gif',
       description: 'The flagpole scene from A Christmas Story', loopMs: 8340 },
     { title: 'Grizzly News', type: 'news', loopMs: 9000 },
     { title: 'Blizzard Warning', src: 'assets/tv/blizzard-warning.gif',
       description: 'A snowy street behind a TV graphic that reads “Blizzard Warning”', loopMs: 4070 },
+    { title: 'Joke Break', type: 'jokes', loopMs: 12000 },
     { title: 'Mickey’s Christmas Carol', src: 'assets/tv/mickeys-christmas-carol.gif',
       description: 'The Ghost of Christmas Present carries Scrooge McDuck through the snow', loopMs: 2940 },
     { title: 'The Nightmare Before Christmas', src: 'assets/tv/nightmare-before-christmas.gif',
@@ -588,6 +592,7 @@
       description: 'The Grinch wearing a red Santa hat', loopMs: 4240 },
     { title: 'Thanks for watching Grizzly TV', src: 'assets/tv/grizzly-tv-thanks-for-watching.gif',
       description: 'A rotating news-style globe and silver lettering: Thanks for watching Grizzly TV', loopMs: 8000 },
+    { title: 'Joke Break', type: 'jokes', loopMs: 12000 },
     { title: 'The Polar Express', src: 'assets/tv/polar-express.gif',
       description: 'The conductor punching a ticket on the Polar Express', loopMs: 4540 },
     { title: 'A Christmas Story', src: 'assets/tv/pink-bunny-suit.gif',
@@ -595,6 +600,7 @@
     { title: 'A word from our sponsor', type: 'ad', loopMs: 9000 },
     { title: 'Dancing Bear', src: 'assets/tv/dancing-bear.gif',
       description: 'A bear dances across a holiday ballet stage', loopMs: 8760 },
+    { title: 'Grizzly Shorts', type: 'shorts', loopMs: 12000 },
     { title: 'Holiday Dance', src: 'assets/tv/holiday-dance--WmkqburJqXziM.gif',
       description: 'A dancer in a festive sweater beside wreath-covered doors', loopMs: 4500 }, // Three 1.5-second animation cycles.
     { title: 'QVC', src: 'assets/tv/qvc-shopping.gif',
@@ -605,7 +611,7 @@
     { title: 'SpongeBob’s Christmas Dance', src: 'assets/tv/spongebob-christmas-dance--phmwMLY1kkkMg.gif',
       description: 'SpongeBob dances in a Santa hat with swirling candy canes', loopMs: 4800 }, // Three 1.6-second animation cycles.
   ];
-  window.GrizzlyTV.start(tvChannels, butter, butterFairy);
+  window.GrizzlyTV.start(tvChannels, butter);
   for (const id of ['tv-screen', 'mobile-tv-button']) $(id).onclick = () => openDialog('tv-dialog');
   // Most of the snowfall is distant and fine, with fewer nearby, defocused flakes.
   // Continuous depth avoids the three equally sized bands of the earlier effect.
@@ -698,17 +704,24 @@
   function drawWindowVisitor(ctx, seconds) {
     const sinceFirst = seconds - firstVisitAt;
     if (sinceFirst < 0) return;
-    // Derive the visitor from the clock so a background tab rejoins the correct minute.
+    // Keep the minute cadence, but start a delayed walk at the edge of
+    // the window. A background tab does not accumulate a backlog of walks.
     const visitNumber = Math.floor(sinceFirst / secondsPerVisit);
-    if (visitNumber !== lastVisitNumber) {
+    if (!windowVisit && visitNumber !== lastVisitNumber) {
       const name = visitOrder[(Math.max(0, previewIndex) + visitNumber) % visitOrder.length];
-      windowVisit = undefined;
       if (!visitorCels[name].complete) return;
+      if (!visitorCels[name].naturalWidth) {
+        lastVisitNumber = visitNumber;
+        windowTurns.leave('regular');
+        return;
+      }
+      if (!windowTurns.enter('regular')) return;
       lastVisitNumber = visitNumber;
-      if (visitorCels[name].naturalWidth) windowVisit = beginWindowVisit(name, visitNumber === 0 && previewIndex >= 0);
+      windowVisit = beginWindowVisit(name, visitNumber === 0 && previewIndex >= 0);
+      windowVisit.began = seconds;
     }
     if (!windowVisit) return;
-    windowVisit.age = sinceFirst - visitNumber * secondsPerVisit;
+    windowVisit.age = seconds - windowVisit.began;
     const { age, start, direction, speed, stopDistance, travel } = windowVisit;
     const ramp = .72;
     const arrival = stopDistance / speed + ramp / 2;
@@ -723,6 +736,7 @@
     else distance += speed * (leaving - ramp / 2);
     if (distance >= travel) {
       windowVisit = undefined;
+      windowTurns.leave('regular');
       return;
     }
 
@@ -832,7 +846,7 @@
     document.querySelector('.tree-lights').append(bulb);
   });
   const treeShow = window.GrizzlyTree.create(bulbs, music, reducedMotion);
-  const songGuests = window.GrizzlyGuests.create(music, reducedMotion);
+  const songGuests = window.GrizzlyGuests.create(music, reducedMotion, windowTurns);
   const fireSampler = document.createElement('canvas');
   fireSampler.width = 16; fireSampler.height = 12;
   const fireContext = fireSampler.getContext('2d', { willReadFrequently:true });
@@ -852,7 +866,7 @@
     const wind = 5+Math.sin(seconds*.17)*7+Math.sin(seconds*.41+1.7)*3+Math.sin(seconds*.093+3.4)*5;
     if (!reducedMotion) {
       drawFlakes(ctx, distantSnow, seconds, dt, wind);
-      if (fairyAge < 0) songGuests.outside(ctx, butterFairy.paneCenter);
+      songGuests.outside(ctx, butterFairy.paneCenter);
       drawWindowVisitor(ctx, seconds);
     }
     butterFairy.drawOutside(ctx, fairyAge);
@@ -861,6 +875,12 @@
       drawWindowGlass(ctx, windowVisit);
     }
     ctx.restore();
+    if (!reducedMotion) {
+      ctx.save();
+      ctx.scale(w/1672,h/941);
+      songGuests.inside(ctx, state.current);
+      ctx.restore();
+    }
   }
   function drawFlakes(ctx, flakes, seconds, dt, wind) {
     for (const flake of flakes) {

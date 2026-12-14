@@ -60,12 +60,12 @@ dialog.tv-dialog{width:min(850px,94vw,calc(125dvh - 128px));max-height:96dvh;pad
 .tv-dialog .dialog-heading h2{font:800 clamp(23px,4.3dvh,39px)/1 "Barlow Condensed",Arial,sans-serif;letter-spacing:.01em;margin:0}
 .tv-dialog .tv-controls{margin:1.6dvh 0 1.3dvh}
 .tv-dialog .tv-controls span{font:700 clamp(14px,2.4dvh,22px)/1.2 var(--body);max-width:100%}
-.vge-dial{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;background:#1c100c;padding:6px;border-radius:7px;border:1px solid #6e5033}
+.vge-dial{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;background:#1c100c;padding:6px;border-radius:7px;border:1px solid #6e5033}
 .vge-dial button{min-height:41px;padding:5px 1px;color:#351c13;background:linear-gradient(#fff2c9,#dfbe8b);border:1px solid #91613d;border-radius:4px;box-shadow:inset 0 -3px #81593980;font:700 clamp(14px,2.2dvh,20px)/1.15 "Barlow Condensed",Arial,sans-serif}
 .vge-dial button[aria-pressed=true]{background:#862430;color:#ffe4aa;border-color:#cf9266;box-shadow:inset 0 3px 5px #22071090}
 .vge-dial button:hover{filter:brightness(1.14)}
 .tv-dialog #tv-weather-credit{font-size:12px;margin:7px 0 0}
-@media(max-width:560px){.vge-dial{grid-template-columns:repeat(3,minmax(0,1fr))}.vge-dial button{font-size:17px}}
+@media(max-width:735px),(max-height:650px){.vge-dial{grid-template-columns:repeat(4,minmax(0,1fr))}.vge-dial button{font-size:clamp(14px,4vw,17px)}}
 @media(max-height:510px) and (min-aspect-ratio:3/2){
   dialog.tv-dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) 31%;column-gap:12px;width:min(94vw,164dvh);align-items:center;padding:10px}
   .tv-dialog .big-tv{grid-column:1;grid-row:1/5;padding:10px}
@@ -91,3 +91,12 @@ dialog.tv-dialog{width:min(850px,94vw,calc(125dvh - 128px));max-height:96dvh;pad
 #tree-show,#song-hearth{position:absolute;pointer-events:none}
 #tree-show{left:25.89713%;top:4.2508%;width:26.19617%;height:63.76196%}
 #song-hearth{left:10.5861%;top:45.0584%;width:13.2177%;height:19.66%}
+
+.vge-program>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vge-program[data-program=jokes]{background:linear-gradient(155deg,#5c1938,#ab3f41 60%,#622443)}
+.vge-program[data-program=jokes] .vge-clock span{animation-duration:6.5s}
+.vge-program[data-program=jokes] .vge-answer strong{font-size:12.2cqw}
+.vge-rings{inset:0;z-index:-1;transform:rotate(-12deg);background:repeating-radial-gradient(ellipse at 95% 95%,#ffc2471c 0 2.4cqw,transparent 2.6cqw 6cqw);animation:vge-float 3s ease-in-out infinite alternate}
+.vge-program svg.vge-feature{top:15%;height:38%}
+.vge-newsbar strong{font-size:11.7cqw}
+@media(max-width:390px){.vge-dial{gap:3px;padding:3px}.vge-dial button{font-size:14px}}

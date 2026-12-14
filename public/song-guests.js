@@ -1,10 +1,36 @@
 'use strict';
 (() => {
+  // One turn per visitor. A waiting animation has no running clock until it enters.
+  class WindowTurns {
+    constructor() {
+      this.waiting = new Set();
+      this.active = null;
+      this.clearAt = 0;
+    }
+    enter(name) {
+      if (this.active === name) return true;
+      this.waiting.add(name);
+      if (this.active || performance.now() < this.clearAt ||
+          this.waiting.values().next().value !== name) return false;
+      this.waiting.delete(name);
+      this.active = name;
+      return true;
+    }
+    leave(name) {
+      this.waiting.delete(name);
+      if (this.active !== name) return;
+      this.active = null;
+      this.clearAt = performance.now() + 700;
+    }
+  }
+
+  // Scene, first appearance, interval, running time, optional room placement.
   const surprises = {
-    'yt-OjPm0o04lGE': ['hippo',4,39],
-    'yt-gset79KMmt0': ['snowman',3,44],
-    'yt-Ozk8xq0Lp1g': ['truck',4,38],
-    'yt-nlR0MkrRklg': ['boots',4,43]
+    ...window.SongScenes.cues,
+    'yt-OjPm0o04lGE': ['hippo',4,39,13],
+    'yt-gset79KMmt0': ['snowman',3,44,16],
+    'yt-Ozk8xq0Lp1g': ['truck',4,38,10.5],
+    'yt-nlR0MkrRklg': ['boots',4,43,9,'hearth']
   };
   const tau=Math.PI*2;
   const clamp=x=>Math.min(1,Math.max(0,x));
@@ -48,19 +74,10 @@
   }
   function truck(c,picture,t,direction) {
     if(!picture.naturalWidth||t>10.5) return;
-    c.save();
-    c.globalAlpha*=ease(t/.95)*ease((10.5-t)/.95);
-    const bank=c.createLinearGradient(0,364,0,445);
-    bank.addColorStop(0,'#98bad6');bank.addColorStop(.24,'#527b9e');bank.addColorStop(1,'#264269');
-    c.fillStyle=bank;
-    c.beginPath();c.moveTo(799,362);c.bezierCurveTo(906,351,1010,377,1137,363);
-    c.quadraticCurveTo(1247,351,1360,362);c.lineTo(1360,451);c.lineTo(799,451);c.fill();
-    c.restore();
     c.translate(direction===1?510+t*86:1658-t*86,232);
     c.scale(direction,1);
-    // Whitewalls turn a full revolution per circumference. Snow sprays rearward.
+    // Only the truck and a little loose powder move through the existing scenery.
     const ground=143;
-    oval(c,175,ground-1,135,5,'#21344a99');
     for (let i=0;i<46;i++) {
       const k=(i*.317+t*1.1)%1;
       const x=(i%2?247:94)-k*(45+i%9*5);
@@ -186,20 +203,47 @@
     }
     c.restore();
   }
-  function create(player,reduced) {
+  function create(player,reduced,turns=new WindowTurns()) {
     const hearth=document.getElementById('song-hearth'),c=hearth.getContext('2d');
     const hip=new Image(),pickup=new Image();
     if(!reduced){hip.src='assets/holiday-hippo.webp';pickup.src='assets/tree-truck.webp';}
-    let guest,age,side;
+    let guest, age, side, key, started, requested, finished;
+    function reset() {
+      turns.leave('song');
+      key=null;
+      started=null;
+      requested=finished=false;
+    }
+    player.addEventListener('seeking',reset);
+    player.addEventListener('emptied',reset);
     function frame(id) {
-      const cue=surprises[id];
-      const elapsed=cue?player.currentTime-cue[1]:-1;
-      guest=!reduced&&!player.paused&&!player.ended&&elapsed>=0?cue[0]:null;
-      if(guest) {
-        age=elapsed%cue[2];
-        side=Math.floor(elapsed/cue[2])%2?-1:1;
+      const cue=surprises[id], t=player.currentTime;
+      const elapsed=cue?t-cue[1]:-1;
+      const cycle=elapsed<0?-1:Math.floor(elapsed/cue[2]);
+      const next=cycle<0?null:id+'/'+cycle;
+      if(key!==next) { reset();key=next; }
+      guest=null;
+      if(reduced||player.paused||player.ended||!next) {
+        turns.leave('song');
+      } else {
+        const [name,,,duration,room]=cue;
+        const local=elapsed%cue[2];
+        side=cycle%2?-1:1;
+        if(room) {
+          if(local<duration) { guest=name;age=local; }
+        } else if(!finished) {
+          // A queued entrance can outlive its usual slot. Never cut into the
+          // middle of a walk or miss it just because someone was already there.
+          if(local<duration) requested=true;
+          if(requested&&turns.enter('song')) {
+            if(started===null) started=t;
+            age=t-started;
+            if(age<duration) guest=name;
+            else { finished=true;turns.leave('song'); }
+          }
+        }
       }
-      const visible=guest==='boots'&&age<9;
+      const visible=guest==='boots';
       if(hearth.hidden===visible) hearth.hidden=!visible;
       if(!visible) return;
       c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,221,185);
@@ -208,14 +252,18 @@
       boot(c,-1,age,height);
     }
     function outside(ctx,paneCenter) {
-      if(!guest||guest==='boots') return;
+      if(!guest||turns.active!=='song') return;
       ctx.save();ctx.globalAlpha=.9;
       if(guest==='hippo') hippo(ctx,hip,age,paneCenter,side);
-      if(guest==='snowman') snowman(ctx,age,paneCenter,side);
-      if(guest==='truck') truck(ctx,pickup,age,side);
+      else if(guest==='snowman') snowman(ctx,age,paneCenter,side);
+      else if(guest==='truck') truck(ctx,pickup,age,side);
+      else window.SongScenes.outside(ctx,guest,age,paneCenter,side);
       ctx.restore();
     }
-    return {frame,outside};
+    function inside(ctx,id) {
+      window.SongScenes.inside(ctx,guest,age,id,player.currentTime);
+    }
+    return {frame,outside,inside};
   }
-  window.GrizzlyGuests={create};
+  window.GrizzlyGuests={create,WindowTurns};
 })();
