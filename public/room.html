@@ -12,12 +12,17 @@
   <link rel="stylesheet" href="compact-library.css">
   <link rel="stylesheet" href="trivia-room.css">
   <link rel="stylesheet" href="tv-weather.css?v=d1b1c184fcae">
+  <link rel="stylesheet" href="grizzly-tv.css?v=3d54ff482140">
   <link rel="preload" as="image" href="assets/tv/grizzly-tv-thanks-for-watching.gif" fetchpriority="low">
   <script src="playlist.js?v=fec2b72634c3" defer></script>
   <script src="play-counts.js?v=6de84b784d92" defer></script>
   <script src="butter-fairy.js" defer></script>
   <script src="tv-weather.js?v=7d1595821ccf" defer></script>
-  <script src="app.js?v=9d518449e401" defer></script>
+  <script src="grizzly-tv.js?v=7cfad8e22d85" defer></script>
+  <script src="light-cues.js?v=4fa65e0bdcd5" defer></script>
+  <script src="tree-show.js?v=1f61be10a458" defer></script>
+  <script src="song-guests.js?v=ec90479a6da9" defer></script>
+  <script src="app.js?v=15d6e62c67b8" defer></script>
   <link rel="stylesheet" href="gift-wrap.css?v=butter-visit-1">
   <script src="gift-wrap.js?v=0360a7ad1412" defer></script>
 </head>
@@ -74,9 +79,11 @@
           <img id="room-photo-night" class="room-photo room-photo-night" src="assets/christmas-room-lights-off.png" alt="" aria-hidden="true" decoding="async">
           <div class="tree-glow" aria-hidden="true"></div>
           <div class="tv-glow" aria-hidden="true"></div>
+          <canvas id="song-hearth" width="442" height="370" aria-hidden="true" hidden></canvas>
           <div class="room-fire-window" aria-hidden="true"><video class="room-fire" id="room-fire" src="assets/fireplace.webm" autoplay muted loop playsinline></video></div>
           <div class="fire-glow" aria-hidden="true"></div>
           <canvas id="window-snow" class="window-snow" aria-hidden="true"></canvas>
+          <canvas id="tree-show" width="438" height="600" aria-hidden="true" hidden></canvas>
           <div class="tree-lights" aria-hidden="true"></div>
           <canvas id="coffee-steam" class="coffee-steam" aria-hidden="true"></canvas>
           <a class="present-card" data-open-gifts href="gift-wrap.html" aria-label="Open me — Grizzly Gift Wrap"><span>Open me</span></a>
@@ -87,7 +94,7 @@
           <canvas id="butter-shower" aria-hidden="true" hidden></canvas>
           <button class="tv-screen" id="tv-screen" aria-label="Open holiday TV">
             <img id="room-tv-image" class="tv-media" src="assets/tv/grizzlies-happy-holidays.gif" alt="Glowing Happy Holidays, Vista Grande Grizzlies lettering with falling snow" width="480" height="270">
-            <span class="tv-weather" data-tv-weather hidden></span>
+            <span class="tv-weather" data-tv-weather hidden></span><span class="vge-program" hidden></span>
             <span class="scanlines"></span>
           </button>
           <button id="room-lamp-switch" class="room-lamp-switch" aria-label="Room lamp" aria-pressed="true" title="Turn off room lights (L)"></button>
@@ -103,7 +110,7 @@
         <button data-view="fireplace"><svg class="icon"><use href="#i-fire"/></svg>Fireplace</button>
         <button data-view="library"><svg class="icon"><use href="#i-music"/></svg>Songs</button>
         <a class="trivia-mobile" href="trivia.html">Trivia</a>
-        <button id="mobile-tv-button"><svg class="icon"><use href="#i-tv"/></svg>Holiday TV</button>
+        <button id="mobile-tv-button"><svg class="icon"><use href="#i-tv"/></svg>Grizzly TV</button>
       </nav>
     </section>
 
@@ -179,9 +186,17 @@
   <audio id="music" preload="metadata"></audio>
   <div id="toast" role="status" aria-live="polite"></div>
   <dialog id="tv-dialog" class="tv-dialog">
-    <div class="dialog-heading"><div><p class="eyebrow">A LITTLE HOLIDAY NOSTALGIA</p><h2>Holiday TV</h2></div><button class="icon-button" data-close-dialog aria-label="Close TV"><svg class="icon"><use href="#i-close"/></svg></button></div>
-    <div class="big-tv"><div class="big-tv-screen"><img id="big-tv-image" class="tv-media" src="assets/tv/grizzlies-happy-holidays.gif" alt="Glowing Happy Holidays, Vista Grande Grizzlies lettering with falling snow" width="480" height="270"><span class="tv-weather" data-tv-weather hidden></span><span class="scanlines"></span></div><div class="tv-speaker"><div class="tv-knob"></div><span>GRIZZLY<br>TELEVISION</span></div></div>
+    <div class="dialog-heading"><h2>Grizzly TV</h2><button class="icon-button" data-close-dialog aria-label="Close TV"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <div class="big-tv"><div class="big-tv-screen"><img id="big-tv-image" class="tv-media" src="assets/tv/grizzlies-happy-holidays.gif" alt="Glowing Happy Holidays, Vista Grande Grizzlies lettering with falling snow" width="480" height="270"><span class="tv-weather" data-tv-weather hidden></span><span class="vge-program" hidden></span><span class="scanlines"></span></div><div class="tv-speaker"><div class="tv-knob"></div><span>GRIZZLY<br>TELEVISION</span></div></div>
     <div class="tv-controls"><span id="channel-label">Happy Holidays, Vista Grande Grizzlies</span></div>
+    <div class="vge-dial" role="group" aria-label="Tune Grizzly TV">
+      <button data-tune="shows">Clips</button>
+      <button data-tune="weather">Weather</button>
+      <button data-tune="news">News</button>
+      <button data-tune="quiz">Music Quiz</button>
+      <button data-tune="ad">Ads</button>
+      <button data-tune="break">Countdown</button>
+    </div>
     <p id="tv-weather-credit" hidden>School-area conditions from <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>. Checks every 10 minutes.</p>
   </dialog>
   <dialog id="about-dialog" class="about-dialog">

@@ -1,0 +1,93 @@
+/* Grizzly TV broadcasts in the original 4:3 tube, at both sizes. */
+.vge-program, .tv-weather {
+  position:absolute;inset:0;isolation:isolate;overflow:hidden;
+  color:#fff7de;text-align:center;line-height:1;font-family:"Barlow Condensed",Arial,sans-serif;
+  font-weight:800;font-variant-numeric:tabular-nums;
+}
+.vge-program{background:linear-gradient(140deg,#102344,#154a89 70%,#21183c)}
+.vge-program[hidden]{display:none}
+.vge-program>span,.vge-program>img,.vge-program>svg{position:absolute;display:block}
+.vge-program:after,.tv-weather:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 6cqw #0c0b275c;pointer-events:none}
+.vge-bug{right:7%;top:6%;font-size:4.3cqw;text-shadow:.35cqw .35cqw #172046;transform:skewX(-10deg);letter-spacing:.05em}
+.vge-bug b{font-size:9.1cqw;vertical-align:middle;color:#ffda72;font-weight:800;margin-right:.3cqw}
+.vge-band{left:6.8%;top:8%;font-size:6.2cqw;letter-spacing:.04em;transform:skewX(-9deg);text-shadow:.35cqw .35cqw #172046}
+.vge-band:after{content:"";position:absolute;left:0;right:-30%;bottom:-1.9cqw;height:1.1cqw;background:linear-gradient(to right,#ffc75e 60%,#f47f4f 60% 80%,#ed4360 80%)}
+.vge-program[data-program=news]{background:radial-gradient(ellipse at 55% 47%,#277bbf 5%,#133f82 55%,#141b46 90%)}
+.vge-orbit{width:61%;aspect-ratio:1;left:19.5%;top:10%;background:repeating-radial-gradient(ellipse at 52% 50%,#86ccff40 0 .33cqw,transparent .5cqw 4cqw);mask-image:radial-gradient(#000 52%,transparent 70%);animation:vge-roll 11s linear infinite}
+.vge-feature{left:25%;width:50%;top:13%;height:44%;object-fit:contain;filter:drop-shadow(0 1.7cqw 1.2cqw #00133985);animation:vge-hover 2.3s ease-in-out infinite alternate}
+.vge-newsbar{left:0;bottom:0;width:100%;height:45%;text-align:left;padding:4.3cqw 8cqw 0;background:linear-gradient(110deg,#111438 50%,#233b69);border-top:1.1cqw solid #ffc35f;animation:vge-slide .42s ease-out both}
+.vge-newsbar small{position:absolute;left:7%;top:-4.5cqw;padding:1cqw 3cqw;transform:skewX(-9deg);font-size:4.7cqw;letter-spacing:.045em;background:#bd2337}
+.vge-newsbar strong,.vge-newsbar span{display:block;font-weight:800}
+.vge-newsbar strong{font-size:12.4cqw;letter-spacing:-.02em}
+.vge-newsbar span{font-size:5.7cqw;color:#ffdd91;font-weight:700;margin-top:1.5cqw}
+.vge-program[data-program=quiz]{background:linear-gradient(135deg,#432477,#252157 56%,#0c476b)}
+.vge-staff{inset:0;width:100%;height:100%;opacity:.34;animation:vge-hover 5s ease-in-out infinite alternate}
+.vge-program .vge-question{inset:24% 7% 14%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4cqw;text-shadow:0 .75cqw .25cqw #211741;animation:vge-slide .38s ease-out}
+.vge-question small,.vge-count small,.vge-sponsor{font-weight:700;font-size:4.3cqw;letter-spacing:.17em;color:#ffda79}
+.vge-question strong{font-size:10.3cqw;font-weight:800;line-height:1.02;text-wrap:balance}
+.vge-question.vge-answer strong{font-size:14.2cqw;color:#fff5b4}
+.vge-clock{left:12%;right:12%;height:2.5%;bottom:10%;background:#15122e;border-radius:1cqw;overflow:hidden}
+.vge-clock span{display:block;background:linear-gradient(90deg,#f88060,#ffda75);height:100%;transform-origin:left;animation:vge-timer 7.5s linear forwards}
+.vge-program[data-program=ad]{color:#982532;background:radial-gradient(ellipse at 28% 46%,#fff2bd,#ffd593)}
+.vge-sunburst{width:180%;aspect-ratio:1;left:-62%;top:-72%;background:repeating-conic-gradient(#fff4c66b 0deg 12deg,transparent 12deg 24deg);animation:vge-roll 32s linear infinite}
+.vge-sponsor{color:#793027;top:8%;width:100%;font-size:4.1cqw;letter-spacing:.12em}
+.vge-item{left:9%;top:20%;height:56%;width:33%;animation:vge-rock 1.6s ease-in-out infinite alternate;filter:drop-shadow(0 1.6cqw .7cqw #6b38154a)}
+.vge-pitch{left:39%;width:56%;top:26%;font-size:12.2cqw;line-height:1.01;letter-spacing:-.04em;transform:rotate(-7deg);text-shadow:.45cqw .6cqw #fff6d3}
+.vge-pitch i{color:#163f53}
+.vge-tagline,.vge-break{background:#135551;color:#fff6d9;width:100%;bottom:0;padding:3cqw 3cqw 5cqw;font-size:6cqw;animation:vge-slide .5s 1.3s both}
+.vge-program[data-program=break]{background:linear-gradient(#162855,#4a4586 45%,#f1908b 72%,#ffde96 81%)}
+.vge-sunset{width:53%;aspect-ratio:1;left:23.5%;bottom:-8%;background:linear-gradient(#ffe790,#fd6b62);border-radius:100%;mask-image:repeating-linear-gradient(#000 0 3cqw,transparent 3cqw 3.3cqw);animation:vge-rise 11s ease-out both}
+.vge-ridge{width:100%;left:0;height:35%;bottom:4%}
+.vge-flurries{width:100%;height:130%;left:0;bottom:0;animation:vge-fall 12s linear infinite}
+.vge-program .vge-count{display:flex;flex-direction:column;align-items:center;justify-content:center;inset:7% 4% 24%;text-shadow:0 .6cqw .6cqw #18113355}
+.vge-count small{font-size:5cqw}
+.vge-count b{font-size:31cqw;line-height:.97;color:#fff4cb;font-weight:800;text-shadow:.45cqw .6cqw #e26047,.84cqw 1cqw #7b2544;animation:vge-pop .58s both}
+.vge-count strong{font-weight:800;font-size:10.5cqw;text-shadow:0 .4cqw 1.2cqw #23113c,0 0 2cqw #23113c}
+.vge-count small+strong{margin-top:7cqw;font-size:12.5cqw}
+.vge-break{background:#252350;font-size:6.4cqw;padding-top:2cqw;letter-spacing:.04em;animation-delay:.15s;border-top:.65cqw solid #ffbe7a}
+.tv-weather{background:radial-gradient(ellipse at 7% 76%,#66509e,transparent 55%),linear-gradient(145deg,#141c4b,#15487c 70%,#318395);gap:.8cqw}
+.tv-weather[data-day=false]{background:linear-gradient(135deg,#111432,#343065 65%,#4f438b)}
+.tv-weather:before{background:#19183e80}
+.tv-weather .weather-heading{font-size:7.7cqw;color:#fff8db;letter-spacing:.035em;line-height:1}
+.tv-weather .weather-heading>span{color:#ffda86;letter-spacing:.25em;font-size:4.8cqw}
+.tv-weather .weather-location{font-size:4.2cqw;font-weight:700}
+.tv-weather .weather-temperature{font-size:24.5cqw}
+.tv-weather .weather-stamp,.tv-weather .weather-details{font-family:Arial,sans-serif;font-weight:500}
+.weather-snow,.weather-rain{animation:vge-shower 1.4s infinite linear}
+.tv-weather .weather-icon{animation:vge-float 3s ease-in-out infinite alternate}
+dialog.tv-dialog{width:min(850px,94vw,calc(125dvh - 128px));max-height:96dvh;padding:clamp(12px,2.4dvh,24px)}
+.tv-dialog .dialog-heading{margin-bottom:clamp(8px,1.6dvh,17px);align-items:center}
+.tv-dialog .dialog-heading h2{font:800 clamp(23px,4.3dvh,39px)/1 "Barlow Condensed",Arial,sans-serif;letter-spacing:.01em;margin:0}
+.tv-dialog .tv-controls{margin:1.6dvh 0 1.3dvh}
+.tv-dialog .tv-controls span{font:700 clamp(14px,2.4dvh,22px)/1.2 var(--body);max-width:100%}
+.vge-dial{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;background:#1c100c;padding:6px;border-radius:7px;border:1px solid #6e5033}
+.vge-dial button{min-height:41px;padding:5px 1px;color:#351c13;background:linear-gradient(#fff2c9,#dfbe8b);border:1px solid #91613d;border-radius:4px;box-shadow:inset 0 -3px #81593980;font:700 clamp(14px,2.2dvh,20px)/1.15 "Barlow Condensed",Arial,sans-serif}
+.vge-dial button[aria-pressed=true]{background:#862430;color:#ffe4aa;border-color:#cf9266;box-shadow:inset 0 3px 5px #22071090}
+.vge-dial button:hover{filter:brightness(1.14)}
+.tv-dialog #tv-weather-credit{font-size:12px;margin:7px 0 0}
+@media(max-width:560px){.vge-dial{grid-template-columns:repeat(3,minmax(0,1fr))}.vge-dial button{font-size:17px}}
+@media(max-height:510px) and (min-aspect-ratio:3/2){
+  dialog.tv-dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) 31%;column-gap:12px;width:min(94vw,164dvh);align-items:center;padding:10px}
+  .tv-dialog .big-tv{grid-column:1;grid-row:1/5;padding:10px}
+  .tv-dialog .tv-speaker{display:none}
+  .tv-dialog .dialog-heading,.tv-dialog .tv-controls{margin:2px 0;gap:2px}
+  .tv-dialog .tv-controls span{white-space:normal}
+  .vge-dial{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:4px}
+  .vge-dial button{min-height:34px;font-size:14px}
+}
+@keyframes vge-hover{from{transform:translateY(-2%) rotate(-4deg)}to{transform:translateY(4%) rotate(3deg)}}
+@keyframes vge-roll{to{transform:rotate(360deg)}}
+@keyframes vge-rock{from{transform:rotate(-12deg)}to{transform:rotate(7deg) translateY(2%)}}
+@keyframes vge-slide{from{transform:translateY(35%);opacity:0}}
+@keyframes vge-rise{from{transform:translateY(36%)}}
+@keyframes vge-pop{from{transform:scale(.5);opacity:.3}70%{transform:scale(1.1)}}
+@keyframes vge-timer{to{transform:scaleX(0)}}
+@keyframes vge-fall{to{transform:translate(2%,22%)}}
+@keyframes vge-shower{0%{transform:translateY(-4px);opacity:.45}70%{opacity:1}100%{transform:translateY(5px);opacity:0}}
+@keyframes vge-float{from{transform:translateY(-3%)}to{transform:translateY(3%)}}
+@media(prefers-reduced-motion:reduce){.vge-clock{display:none}}
+
+/* Match the room's fixed 1672 x 941 coordinate space, even when cover-cropped. */
+#tree-show,#song-hearth{position:absolute;pointer-events:none}
+#tree-show{left:25.89713%;top:4.2508%;width:26.19617%;height:63.76196%}
+#song-hearth{left:10.5861%;top:45.0584%;width:13.2177%;height:19.66%}
