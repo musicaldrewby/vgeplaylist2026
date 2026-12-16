@@ -469,5 +469,30 @@ window.GRIZZLY_TRACKS = [
     "youtubeUrl": "https://www.youtube.com/watch?v=6wGcOo7TzcQ",
     "art": "assets/yt-6wGcOo7TzcQ.webp",
     "leadingSilenceTrimSeconds": 2.630313
+  },
+  {
+    "id": "yt-NRSvczD9840",
+    "title": "Sleigh Ride",
+    "artist": "Ella Fitzgerald",
+    "requestedBy": [
+      "Divett"
+    ],
+    "src": "music/ella-fitzgerald-sleigh-ride--NRSvczD9840.mp3",
+    "durationSeconds": 175.68,
+    "youtubeUrl": "https://www.youtube.com/watch?v=NRSvczD9840",
+    "art": "assets/yt-NRSvczD9840.webp"
+  },
+  {
+    "id": "yt-LUjn3RpkcKY",
+    "title": "Mistletoe",
+    "artist": "Justin Bieber",
+    "requestedBy": [
+      "Mendoza"
+    ],
+    "src": "music/justin-bieber-mistletoe--LUjn3RpkcKY-trimmed.mp3",
+    "durationSeconds": 182.88,
+    "youtubeUrl": "https://www.youtube.com/watch?v=LUjn3RpkcKY",
+    "art": "assets/yt-LUjn3RpkcKY.webp",
+    "leadingSilenceTrimSeconds": 0.3
   }
 ];

@@ -37,7 +37,9 @@
     'yt-EM2Fnp_qnE8':['teddy',4,54,12,'tree'],
     'yt-yXQViqx6GMY':['valentine',54.78,61,11,'tree'],
     'yt-PPcpd-YBlGw':['letter',4,47,10],
-    'yt-6wGcOo7TzcQ':coffee
+    'yt-6wGcOo7TzcQ':coffee,
+    'yt-NRSvczD9840':sleigh,
+    'yt-LUjn3RpkcKY':coffee
   };
   function sleighRide(c,t,dir) {
     const x=dir===1?712+t*76:1454-t*76;
