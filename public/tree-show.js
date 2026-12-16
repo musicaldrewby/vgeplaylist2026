@@ -21,7 +21,10 @@
     'yt-BO_g0BgWiLI':'swing holly',    'yt-EM2Fnp_qnE8':'chase pop',
     'yt-yXQViqx6GMY':'finale pop',    'yt-PPcpd-YBlGw':'sweep berry',
     'yt-6wGcOo7TzcQ':'candle sugar',   'yt-NRSvczD9840':'swing frost',
-    'yt-LUjn3RpkcKY':'breathe holly'
+    'yt-LUjn3RpkcKY':'breathe holly',
+    'yt-2cwzjQNQU6Q':'chase jewel',   'yt-Uv1rVj8XLYQ':'swing holly',
+    'yt-1GfzDA21Gmo':'parade pop',    'yt-kdgYRVTd-5o':'bells gold',
+    'yt-zviAsdMPgF4':'sweep frost'
   };
   const palettes = {
     gold:'ffac32 ffe38b ffc452 ffeab0', amber:'ff7c18 ffa532 ffc365 ff9824',

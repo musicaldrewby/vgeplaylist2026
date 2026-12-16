@@ -494,5 +494,65 @@ window.GRIZZLY_TRACKS = [
     "youtubeUrl": "https://www.youtube.com/watch?v=LUjn3RpkcKY",
     "art": "assets/yt-LUjn3RpkcKY.webp",
     "leadingSilenceTrimSeconds": 0.3
+  },
+  {
+    "id": "yt-2cwzjQNQU6Q",
+    "title": "Holiday Road",
+    "artist": "Kesha",
+    "requestedBy": [
+      "Aimee Kelly"
+    ],
+    "src": "music/kesha-holiday-road--2cwzjQNQU6Q.mp3",
+    "durationSeconds": 125.225215,
+    "youtubeUrl": "https://www.youtube.com/watch?v=2cwzjQNQU6Q",
+    "art": "assets/yt-2cwzjQNQU6Q.webp"
+  },
+  {
+    "id": "yt-Uv1rVj8XLYQ",
+    "title": "Must Be Santa",
+    "artist": "She & Him",
+    "requestedBy": [
+      "Aimee Kelly"
+    ],
+    "src": "music/she-him-must-be-santa--Uv1rVj8XLYQ.mp3",
+    "durationSeconds": 138.739229,
+    "youtubeUrl": "https://www.youtube.com/watch?v=Uv1rVj8XLYQ",
+    "art": "assets/yt-Uv1rVj8XLYQ.webp"
+  },
+  {
+    "id": "yt-1GfzDA21Gmo",
+    "title": "Drop Top Sleigh Ride",
+    "artist": "Cher feat. Tyga",
+    "requestedBy": [
+      "Aimee Kelly"
+    ],
+    "src": "music/cher-feat-tyga-drop-top-sleigh-ride--1GfzDA21Gmo.mp3",
+    "durationSeconds": 200.298667,
+    "youtubeUrl": "https://www.youtube.com/watch?v=1GfzDA21Gmo",
+    "art": "assets/yt-1GfzDA21Gmo.webp"
+  },
+  {
+    "id": "yt-kdgYRVTd-5o",
+    "title": "The 12 Days of Christmas",
+    "artist": "Straight No Chaser",
+    "requestedBy": [
+      "Aimee Kelly"
+    ],
+    "src": "music/straight-no-chaser-the-12-days-of-christmas--kdgYRVTd-5o.mp3",
+    "durationSeconds": 176.123356,
+    "youtubeUrl": "https://www.youtube.com/watch?v=kdgYRVTd-5o",
+    "art": "assets/yt-kdgYRVTd-5o.webp"
+  },
+  {
+    "id": "yt-zviAsdMPgF4",
+    "title": "Christmas Eve/Sarajevo 12/24",
+    "artist": "Trans-Siberian Orchestra",
+    "requestedBy": [
+      "Aimee Kelly"
+    ],
+    "src": "music/trans-siberian-orchestra-christmas-eve-sarajevo-12-24--zviAsdMPgF4.mp3",
+    "durationSeconds": 205.376,
+    "youtubeUrl": "https://www.youtube.com/watch?v=zviAsdMPgF4",
+    "art": "assets/yt-zviAsdMPgF4.webp"
   }
 ];

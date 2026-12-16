@@ -39,7 +39,12 @@
     'yt-PPcpd-YBlGw':['letter',4,47,10],
     'yt-6wGcOo7TzcQ':coffee,
     'yt-NRSvczD9840':sleigh,
-    'yt-LUjn3RpkcKY':coffee
+    'yt-LUjn3RpkcKY':coffee,
+    'yt-2cwzjQNQU6Q':['truck',4,38,10.5],
+    'yt-Uv1rVj8XLYQ':['boots',4,43,9,'hearth'],
+    'yt-1GfzDA21Gmo':sleigh,
+    'yt-kdgYRVTd-5o':['notes',5,44,13,'table'],
+    'yt-zviAsdMPgF4':['aurora',6,56,18]
   };
   function sleighRide(c,t,dir) {
     const x=dir===1?712+t*76:1454-t*76;
