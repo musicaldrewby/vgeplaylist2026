@@ -65,7 +65,7 @@
     oval(c,0,0,4,4,'#ffdc85');c.restore();
   }
   // Local origin at the locomotive nose and rail head. Rotation follows distance.
-  function train(c,travel,t) {
+  function train(c,travel,t,{wheels=true}={}) {
     const brass=gradient(c,0,-76,0,-22,'#aa5f29','#ffe494','#c87939');
     for(let i=0;i<17;i++) {
       const age=(t/2.65+i/17)%1, r=6+age*22;
@@ -75,7 +75,7 @@
       const x=-325-164*j;
       begin(c,x,0);
       rect(c,0,-25,170,7,'#1b263c');
-      for(const p of [20,47,111,138]) wheel(c,p,11,travel/11);
+      if(wheels) for(const p of [20,47,111,138]) wheel(c,p,11,travel/11);
       rect(c,0,-73,156,53,j===1?'#187675':'#a72c38',5);
       rect(c,-4,-81,164,11,'#151e36',5);
       rect(c,-2,-84,160,5,'#f4efe6',4);
@@ -101,9 +101,11 @@
     rect(c,-57,-99,36,4,'#ffbf65');
     rect(c,-95,-86,24,15,brass,6);
     path(c,'M-23 -30L-1 -3H-28Z','#cf4340','#ffbc66',2);
-    for(let i=0;i<3;i++) wheel(c,-148+i*44,21,travel/21);
-    const a=travel/21;
-    line(c,-148+12*Math.cos(a),-21+12*Math.sin(a),-60+12*Math.cos(a),-21+12*Math.sin(a),'#ffe3aa',5);
+    if(wheels) {
+      for(let i=0;i<3;i++) wheel(c,-148+i*44,21,travel/21);
+      const a=travel/21;
+      line(c,-148+12*Math.cos(a),-21+12*Math.sin(a),-60+12*Math.cos(a),-21+12*Math.sin(a),'#ffe3aa',5);
+    }
     const beam=gradient(c,-20,-58,117,-58,'#ffd586a3','#ffe5a200');
     path(c,'M-18 -63L118 -82L118 -11L-18 -54Z',beam);
     oval(c,-18,-58,5,8,'#fffadb');halo(c,-18,-58,30,'#ffca5de0');

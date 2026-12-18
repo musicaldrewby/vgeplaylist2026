@@ -5,6 +5,11 @@
   // Outside scenes reserve the glass. Indoor props can play during a window visit.
   const letter=['letter',5,53,10], coffee=['hearts',4,42,12,'table'];
   const chestnuts=['roast',4,58,13,'fire'], sleigh=['sleigh',4,52,12], star=['star',5,60,16];
+  // Allow the headlight beam to enter and the last coach to clear the glass.
+  const trainScale=2.5, trainSpeed=90;
+  const glassLeft=820, glassRight=1348;
+  const beamLength=120*trainScale, trainLength=660*trainScale;
+  const trainDuration=(glassRight-glassLeft+beamLength+trainLength)/trainSpeed;
   const cues={
     'yt-4PzetPqepXA':['notes',5,44,13,'table'],
     'yt-4EvZOXEoJ84':letter,
@@ -25,7 +30,7 @@
     'yt-p1M6CjKzpi4':sleigh,
     'yt-VkGD-FpYoLA':['wish',5,52,9],
     'yt-MGanJGGVSrw':['laugh',5,41,10,'fire'],
-    'yt-VVB18xbRMI4':['train',4,50,13],
+    'yt-VVB18xbRMI4':['train',4,50,trainDuration],
     'yt-BNT1DUxxXuE':['sleigh',5,48,12],
     'yt-nEXdv-dxXEI':['step',4,44,12,'table'],
     'yt-LRP8d7hhpoQ':['aurora',6,61,18],
@@ -186,9 +191,11 @@
       case 'star':case 'aurora': return starlight(c,t,x,scene==='aurora');
       case 'frost':case 'crystal': return winterGlass(c,t,x,scene==='frost');
       case 'train': {
-        const travel=91*t;
-        begin(c,dir===1?690+travel:1480-travel,376,0,.75*dir,.75);
-        train(c,travel/.75,t);c.restore();return;
+        const travel=trainSpeed*t;
+        const nose=(dir===1?glassLeft:glassRight)+dir*(travel-beamLength);
+        // The sill at y=443 cuts through the lower body, 24 units above the rail.
+        begin(c,nose,443+24*trainScale,0,dir*trainScale,trainScale);
+        train(c,travel/trainScale,t,{wheels:false});c.restore();return;
       }
     }
   }
